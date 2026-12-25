@@ -179,7 +179,9 @@ npm run deploy
 
 Hosting config in `firebase.json` rewrites all paths to `/index.html` (SPA routing), caches hashed assets for a year, marks `index.html` no-store, and sets `X-Content-Type-Options`, `X-Frame-Options` and `Referrer-Policy` headers.
 
-**Warning:** `.firebaserc` still has `default: mixsongsuk`. Nothing was deployed during development. Do not run `npm run deploy` until you have changed `.firebaserc` or added `--project`. If the old Firebase Studio / App Hosting backend is still attached to `mixsongsuk`, detach it in the console so stale Next.js builds are not served.
+**Warning:** `.firebaserc` defaults to `mixsongsuk`. Pass `--project <id>` if you want to deploy somewhere else. Do not run `npm run deploy` unless you intend to deploy to `mixsongsuk` (or have changed `.firebaserc`).
+
+**App Hosting push-to-deploy:** `apphosting.yaml` runs `npm run build` and `node server.mjs` (serving `dist/` on `$PORT`). Connect the App Hosting backend to this GitHub repo with root directory `/`, live branch `main`, and set the required `VITE_*` variables in the backend's **Settings → Environment** so they are available at build time. Pushing to the live branch then triggers a rollout. `firebase.json` Hosting config is still used by `npm run deploy`.
 
 ### Production checklist
 

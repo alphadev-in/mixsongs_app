@@ -4,9 +4,13 @@
   "version": "2.0.0",
   "description": "MixSongs \u2014 Spotify playlist management for artists, DJs, producers, labels and managers.",
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "start": "node server.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

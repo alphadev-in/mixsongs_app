@@ -154,7 +154,7 @@ Full step-by-step instructions (including screenshots-style checks and troublesh
    ```
    (and set `SPOTIFY_CLIENT_ID`, optional `SPOTIFY_REDIRECT_URI`, optional `ALLOWED_ORIGINS`, `FUNCTIONS_REGION`). See [`docs/SETUP.md`](docs/SETUP.md#cloud-functions-configuration) for the exact options — if you use Secret Manager, bind the secret to the functions in `functions/src/index.ts` or set it via the functions `.env` file in your deploy pipeline.
 6. **Functions region**: default `us-central1`. If you change it, set both `FUNCTIONS_REGION` (functions) and `VITE_FUNCTIONS_REGION` (frontend) to the same value and rebuild.
-7. **`.firebaserc`** currently points the `default` alias at `mixsongsuk`. Change it (or pass `--project <id>`) before deploying to your own project:
+7. **`.firebaserc`** points the `default` alias at `mixsongsuk`. Change it (or pass `--project <id>`) if you deploy to a different project:
    ```json
    { "projects": { "default": "<your-project-id>" } }
    ```
@@ -197,7 +197,7 @@ npm run deploy
 
 `npm run deploy` runs `vite build` (with `tsc --noEmit`), compiles Cloud Functions (`functions/lib`), and deploys Hosting (`dist`), Functions, Firestore rules/indexes and Storage rules. If you deploy functions with Secret Manager, ensure the functions runtime can access the secret as described in [`docs/SETUP.md`](docs/SETUP.md#cloud-functions-configuration).
 
-**Do not run `firebase deploy` without `--project <your-id>` (or an updated `.firebaserc`)**: the repository's `.firebaserc` still names the previous project `mixsongsuk`. This codebase has **not** been deployed anywhere.
+**Firebase App Hosting (GitHub push-to-deploy):** `apphosting.yaml` and `server.mjs` are configured to build the Vite app (`npm run build`) and serve `dist/` on Cloud Run (`node server.mjs`, listening on `$PORT`). A push to the backend's live branch triggers a rollout once the App Hosting backend is connected to this GitHub repository (root directory `/`, live branch `main`). Set the frontend `VITE_*` variables in App Hosting → backend → **Settings → Environment** so they are available at build time. `npm run deploy` still targets Firebase Hosting, not App Hosting.
 
 ### Production checklist
 - [ ] Rotate every credential that was present in the old repository history (see [Security model & secret rotation](#security-model--secret-rotation)).
@@ -293,7 +293,9 @@ Mock Spotify (`tests/mocks/spotify-server.mjs`) implements `/authorize` (validat
 ├── storage.rules              Storage security rules
 ├── storage.cors.json          Storage CORS config (edit origins before use)
 ├── firebase.json              Hosting, Functions, Firestore, Storage, emulator config
-├── .firebaserc                Project alias (change before deploying)
+├── apphosting.yaml            App Hosting build/run config (Vite build + static server)
+├── server.mjs                 Serves dist/ on $PORT for App Hosting / Cloud Run
+├── .firebaserc                Project alias (defaults to mixsongsuk)
 ├── .env.example               Frontend env template
 ├── functions/.env.example     Functions env template
 ├── playwright.config.ts       Playwright config
@@ -306,8 +308,8 @@ Mock Spotify (`tests/mocks/spotify-server.mjs`) implements `/authorize` (validat
 
 This repository originally contained a Firebase Studio **Next.js 15** starter (with Genkit AI and a different `src/app/...` layout) that also had committed secrets and used deprecated/unsupported Spotify endpoints (`/artists/{id}/top-tracks`, `/recommendations`). That app was replaced in the working tree by the current Vite SPA + Firebase architecture:
 
-- Removed: Next.js app directory, Next configs, Firebase Studio `.idx` config, `apphosting.yaml`, old Spotify route handlers, Genkit AI flows, old `docs/blueprint.md`, old images.
-- Not migrated: App Hosting config, Genkit flows, or any old secrets. If an App Hosting backend was previously connected to `mixsongsuk`, detach/delete it in the Firebase console so stale builds are not served.
+- Removed: Next.js app directory, Next configs, Firebase Studio `.idx` config, old Next.js `apphosting.yaml`, old Spotify route handlers, Genkit AI flows, old `docs/blueprint.md`, old images.
+- Re-added: `apphosting.yaml` + `server.mjs` so Firebase App Hosting can build the Vite SPA and serve `dist/` on Cloud Run for GitHub push-to-deploy. Genkit flows and old secrets were not migrated.
 - History: old files and secrets remain in git history (see [Security model & secret rotation](#security-model--secret-rotation)). No commits were made during this migration; review the working tree and create a clean initial commit as appropriate.
 
 ---
