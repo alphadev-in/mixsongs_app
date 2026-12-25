@@ -1,0 +1,25 @@
+{
+  "name": "mixsongs-functions",
+  "private": true,
+  "version": "2.0.0",
+  "description": "MixSongs Cloud Functions — Spotify OAuth exchange, token custody, Spotify API proxy and campaign visit tracking.",
+  "main": "lib/index.js",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "serve": "npm run build && firebase emulators:start --only functions",
+    "logs": "firebase functions:log"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.2",
+    "firebase-functions": "^6.2.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "typescript": "^5.7.2"
+  }
+}

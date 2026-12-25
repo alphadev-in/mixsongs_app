@@ -1,0 +1,22 @@
+rules_version = '2';
+
+// MixSongs Storage rules.
+// Campaign cover images live under users/{userId}/campaigns/{campaignId}/...
+// They are publicly readable (campaign landing pages are public) but only the
+// owner can upload, overwrite or delete them. Uploads are limited to 2 MB images.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /users/{userId}/campaigns/{campaignId}/{fileName} {
+      allow read: if true;
+      allow write: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.size <= 2 * 1024 * 1024
+        && request.resource.contentType.matches('image/(png|jpeg|jpg|webp)');
+      allow delete: if request.auth != null && request.auth.uid == userId;
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

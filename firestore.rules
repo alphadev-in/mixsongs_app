@@ -1,0 +1,259 @@
+rules_version = '2';
+
+// MixSongs Firestore security rules.
+//
+// Model: every workspace document lives under users/{userId}/... and is only
+// readable/writable by that user. Spotify tokens live in spotifyAccounts/{uid}
+// (Admin SDK only — no client can read or write them). Campaign landing pages
+// read a sanitised mirror in publicCampaigns/{slug} which anyone can read;
+// visit counters in that document are written only by Cloud Functions.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Helpers ───────────────────────────────────────────────
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isSelf(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+    function str(v, maxLen) {
+      return v is string && v.size() >= 1 && v.size() <= maxLen;
+    }
+    function optStr(v, maxLen) {
+      return v == null || (v is string && v.size() <= maxLen);
+    }
+    function isInt(v) {
+      return v is int;
+    }
+    function onlyChanged(fields) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(fields);
+    }
+
+    function validUserProfile(d, uid) {
+      return d.uid == uid
+        && d.keys().hasOnly(['uid', 'name', 'email', 'photoURL', 'createdAt', 'updatedAt', 'spotifyConnected', 'onboarded'])
+        && str(d.name, 120)
+        && str(d.email, 320)
+        && optStr(d.photoURL, 2048)
+        && d.createdAt is timestamp
+        && d.updatedAt is timestamp
+        && d.spotifyConnected is bool;
+    }
+
+    function validPreferences(d) {
+      return d.keys().hasOnly(['theme', 'defaultPublic', 'defaultCollaborative', 'confirmDestructive', 'compactRows', 'activityLogging', 'updatedAt'])
+        && d.theme in ['dark', 'light', 'system']
+        && d.defaultPublic is bool
+        && d.defaultCollaborative is bool
+        && d.confirmDestructive is bool
+        && d.compactRows is bool
+        && d.activityLogging is bool
+        && d.updatedAt is timestamp;
+    }
+
+    function validArtist(d, artistId) {
+      return d.spotifyArtistId == artistId
+        && d.keys().hasOnly(['spotifyArtistId', 'name', 'image', 'genres', 'followers', 'popularity', 'externalUrl', 'addedAt', 'updatedAt', 'notes'])
+        && str(d.name, 200)
+        && optStr(d.get('image', null), 2048)
+        && optStr(d.get('externalUrl', null), 2048)
+        && optStr(d.get('notes', null), 1000)
+        && d.addedAt is timestamp
+        && d.updatedAt is timestamp
+        && d.get('genres', []) is list
+        && d.get('genres', []).size() <= 25
+        && (d.get('followers', null) == null || isInt(d.get('followers', null)))
+        && (d.get('popularity', null) == null || isInt(d.get('popularity', null)));
+    }
+
+    function validPlaylist(d, playlistId) {
+      return d.spotifyPlaylistId == playlistId
+        && d.keys().hasOnly(['spotifyPlaylistId', 'name', 'description', 'coverImage', 'ownerId', 'ownerName', 'artistId', 'public', 'collaborative', 'trackCount', 'isOwned', 'snapshotId', 'createdAt', 'updatedAt', 'lastSyncedAt', 'source'])
+        && str(d.name, 200)
+        && optStr(d.get('description', null), 1000)
+        && optStr(d.get('coverImage', null), 2048)
+        && optStr(d.get('ownerId', null), 128)
+        && optStr(d.get('ownerName', null), 200)
+        && optStr(d.get('artistId', null), 128)
+        && optStr(d.get('snapshotId', null), 200)
+        && optStr(d.get('source', null), 32)
+        && isInt(d.trackCount) && d.trackCount >= 0
+        && d.createdAt is timestamp
+        && d.updatedAt is timestamp;
+    }
+
+    function validTrack(d, trackId) {
+      return d.spotifyTrackId == trackId
+        && d.keys().hasOnly(['spotifyTrackId', 'uri', 'name', 'artistNames', 'artists', 'album', 'durationMs', 'explicit', 'popularity', 'externalUrl', 'addedAt', 'source', 'playlistIds'])
+        && str(d.name, 300)
+        && str(d.artistNames, 500)
+        && d.artists is list && d.artists.size() <= 25
+        && d.album is map
+        && isInt(d.durationMs) && d.durationMs >= 0
+        && d.explicit is bool
+        && (d.get('popularity', null) == null || isInt(d.get('popularity', null)))
+        && optStr(d.get('uri', null), 200)
+        && optStr(d.get('externalUrl', null), 2048)
+        && d.addedAt is timestamp
+        && d.get('playlistIds', []) is list && d.get('playlistIds', []).size() <= 200;
+    }
+
+    function validActivity(d) {
+      return d.keys().hasOnly(['action', 'category', 'title', 'description', 'playlistId', 'playlistName', 'trackId', 'entityId', 'entityType', 'timestamp', 'metadata'])
+        && str(d.action, 60)
+        && d.category in ['playlist', 'track', 'artist', 'campaign', 'import_export', 'spotify', 'smart']
+        && str(d.title, 300)
+        && optStr(d.get('description', null), 600)
+        && optStr(d.get('playlistId', null), 128)
+        && optStr(d.get('playlistName', null), 200)
+        && optStr(d.get('trackId', null), 128)
+        && optStr(d.get('entityId', null), 128)
+        && optStr(d.get('entityType', null), 40)
+        && d.timestamp is timestamp
+        && d.metadata is map
+        && d.metadata.size() <= 25;
+    }
+
+    function validCampaign(d, campaignId) {
+      return d.keys().hasOnly(['title', 'description', 'playlistId', 'playlistName', 'playlistImage', 'playlistUrl', 'status', 'startDate', 'endDate', 'slug', 'visitCount', 'createdAt', 'updatedAt', 'ownerId', 'ownerName', 'coverImageUrl', 'channels', 'goal'])
+        && str(d.title, 140)
+        && optStr(d.get('description', null), 2000)
+        && str(d.playlistId, 128)
+        && optStr(d.get('playlistName', null), 200)
+        && optStr(d.get('playlistImage', null), 2048)
+        && optStr(d.get('playlistUrl', null), 2048)
+        && optStr(d.get('coverImageUrl', null), 2048)
+        && optStr(d.get('ownerName', null), 120)
+        && d.status in ['draft', 'active', 'paused', 'completed']
+        && d.startDate is string && d.startDate.size() == 10
+        && d.endDate is string && d.endDate.size() == 10
+        && d.startDate <= d.endDate
+        && str(d.slug, 80)
+        && isInt(d.visitCount) && d.visitCount >= 0
+        && d.ownerId == request.auth.uid
+        && d.createdAt is timestamp
+        && d.updatedAt is timestamp
+        && d.get('channels', []) is list && d.get('channels', []).size() <= 10;
+    }
+
+    function validTemplate(d) {
+      return d.keys().hasOnly(['name', 'description', 'rules', 'createdAt', 'updatedAt'])
+        && str(d.name, 100)
+        && optStr(d.get('description', null), 500)
+        && d.rules is map
+        && d.createdAt is timestamp
+        && d.updatedAt is timestamp;
+    }
+
+    function validPublicCampaign(d, slug) {
+      return d.keys().hasOnly(['ownerId', 'ownerName', 'campaignId', 'slug', 'title', 'description', 'playlistId', 'playlistName', 'playlistImage', 'playlistUrl', 'coverImageUrl', 'status', 'startDate', 'endDate', 'visitCount', 'dailyVisits', 'lastVisitAt', 'createdAt', 'updatedAt'])
+        && d.ownerId == request.auth.uid
+        && d.slug == slug
+        && str(d.title, 140)
+        && optStr(d.get('description', null), 2000)
+        && str(d.playlistId, 128)
+        && optStr(d.get('playlistName', null), 200)
+        && optStr(d.get('playlistImage', null), 2048)
+        && optStr(d.get('playlistUrl', null), 2048)
+        && optStr(d.get('coverImageUrl', null), 2048)
+        && optStr(d.get('ownerName', null), 120)
+        && optStr(d.get('campaignId', null), 128)
+        && d.status in ['draft', 'active', 'paused', 'completed']
+        && d.startDate is string && d.startDate.size() == 10
+        && d.endDate is string && d.endDate.size() == 10
+        && d.startDate <= d.endDate
+        && isInt(d.visitCount) && d.visitCount >= 0
+        && d.dailyVisits is map
+        && d.createdAt is timestamp
+        && d.updatedAt is timestamp;
+    }
+
+    // ── Per-user workspace ───────────────────────────────────
+    match /users/{userId} {
+      allow read: if isSelf(userId);
+      allow create: if isSelf(userId) && validUserProfile(request.resource.data, userId);
+      allow update: if isSelf(userId)
+        && onlyChanged(['name', 'photoURL', 'updatedAt', 'spotifyConnected', 'onboarded'])
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.email == resource.data.email
+        && str(request.resource.data.name, 120)
+        && optStr(request.resource.data.photoURL, 2048)
+        && request.resource.data.updatedAt is timestamp;
+      allow delete: if false;
+
+      // Written only by Cloud Functions (Admin SDK bypasses rules).
+      match /spotifyConnection/{docId} {
+        allow read: if isSelf(userId);
+        allow write: if false;
+      }
+
+      match /settings/{docId} {
+        allow read: if isSelf(userId);
+        allow create, update: if isSelf(userId) && docId == 'preferences' && validPreferences(request.resource.data);
+        allow delete: if isSelf(userId) && docId == 'preferences';
+      }
+
+      match /artists/{artistId} {
+        allow read: if isSelf(userId);
+        allow create, update: if isSelf(userId) && validArtist(request.resource.data, artistId);
+        allow delete: if isSelf(userId);
+      }
+
+      match /playlists/{playlistId} {
+        allow read: if isSelf(userId);
+        allow create, update: if isSelf(userId) && validPlaylist(request.resource.data, playlistId);
+        allow delete: if isSelf(userId);
+      }
+
+      match /tracks/{trackId} {
+        allow read: if isSelf(userId);
+        allow create, update: if isSelf(userId) && validTrack(request.resource.data, trackId);
+        allow delete: if isSelf(userId);
+      }
+
+      // Activity log is append-only for clients (no edits, no deletes).
+      match /activity/{activityId} {
+        allow read: if isSelf(userId);
+        allow create: if isSelf(userId) && validActivity(request.resource.data);
+        allow update, delete: if false;
+      }
+
+      match /campaigns/{campaignId} {
+        allow read: if isSelf(userId);
+        allow create, update: if isSelf(userId) && validCampaign(request.resource.data, campaignId);
+        allow delete: if isSelf(userId);
+      }
+
+      match /smartTemplates/{templateId} {
+        allow read: if isSelf(userId);
+        allow create, update: if isSelf(userId) && validTemplate(request.resource.data);
+        allow delete: if isSelf(userId);
+      }
+    }
+
+    // Spotify OAuth tokens: Cloud Functions / Admin SDK only. Never client-readable.
+    match /spotifyAccounts/{uid} {
+      allow read, write: if false;
+    }
+
+    // Public campaign landing pages: anyone can read, only the owner can edit
+    // content, and visit counters are changed exclusively by Cloud Functions.
+    match /publicCampaigns/{slug} {
+      allow read: if true;
+      allow create: if signedIn()
+        && validPublicCampaign(request.resource.data, slug)
+        && request.resource.data.visitCount == 0
+        && request.resource.data.dailyVisits.size() == 0;
+      allow update: if signedIn()
+        && resource.data.ownerId == request.auth.uid
+        && onlyChanged(['title', 'description', 'playlistId', 'playlistName', 'playlistImage', 'playlistUrl', 'coverImageUrl', 'status', 'startDate', 'endDate', 'ownerName', 'updatedAt'])
+        && validPublicCampaign(request.resource.data, slug)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if signedIn() && resource.data.ownerId == request.auth.uid;
+    }
+
+    // Everything else is denied by default.
+  }
+}

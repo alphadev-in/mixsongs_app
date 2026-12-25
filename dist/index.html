@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#090909" />
+    <meta
+      name="description"
+      content="MixSongs — Spotify playlist management for artists, DJs, producers, labels and music managers. Organize playlists, manage artists, build smart playlists and run promotional campaigns."
+    />
+    <title>MixSongs — Your Music. Your Playlists. Your Control.</title>
+    <script>
+      // Apply the persisted theme before first paint to avoid a flash.
+      (function () {
+        try {
+          var stored = localStorage.getItem('mixsongs.theme') || 'dark';
+          var system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          var theme = stored === 'system' ? system : stored;
+          document.documentElement.classList.toggle('dark', theme === 'dark');
+          document.documentElement.classList.toggle('light', theme === 'light');
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-CCN1KV1h.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-BqZaVYlh.js">
+    <link rel="modulepreload" crossorigin href="/assets/firebase-B6MQTpZF.js">
+    <link rel="modulepreload" crossorigin href="/assets/charts-Bq9QbXj0.js">
+    <link rel="modulepreload" crossorigin href="/assets/dnd-i2s7U2yQ.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-CiKCoDgj.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
