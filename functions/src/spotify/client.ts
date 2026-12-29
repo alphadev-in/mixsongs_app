@@ -28,7 +28,8 @@ const REFRESH_TOKEN_LIFETIME_MS = 180 * 24 * 60 * 60 * 1000;
 const ACCESS_TOKEN_EARLY_REFRESH_MS = 60_000;
 const MAX_RATE_LIMIT_RETRIES = 2;
 const MAX_RATE_LIMIT_WAIT_SECONDS = 4;
-const ALLOWLIST_MESSAGE = /not be registered|check settings on https:\/\/developer\.spotify\.com\/dashboard|allowlist/i;
+const ALLOWLIST_MESSAGE = /not (?:be )?registered|check settings on https:\/\/developer\.spotify\.com\/dashboard|allowlist/i;
+const PREMIUM_OWNER_MESSAGE = /premium subscription required for the owner/i;
 
 const inFlightRefreshes = new Map<string, Promise<StoredSpotifyAccount>>();
 
@@ -168,9 +169,21 @@ export async function fetchSpotifyProfile(accessToken: string): Promise<SpotifyU
     console.error('[mixsongs] Spotify /me unreachable:', error);
     throw new AppError('unavailable', 'Could not reach Spotify to read your profile. Please try again.');
   }
-  const body = await readJson<SpotifyUserProfile & SpotifyApiErrorBody>(response);
+  const text = await response.text().catch(() => '');
+  let body: (SpotifyUserProfile & SpotifyApiErrorBody) | null = null;
+  try {
+    body = text ? (JSON.parse(text) as SpotifyUserProfile & SpotifyApiErrorBody) : null;
+  } catch {
+    body = null;
+  }
   if (!response.ok || !body || !body.id) {
-    const message = body && 'error' in body ? (body as SpotifyApiErrorBody).error?.message : undefined;
+    const message = body && 'error' in body ? (body as SpotifyApiErrorBody).error?.message : text.trim();
+    if (PREMIUM_OWNER_MESSAGE.test(message || '')) {
+      throw new AppError(
+        'not_configured',
+        'Spotify Web API requires the Spotify account that owns this app to have an active Premium subscription. Activate Premium on the app owner account (changes can take a few hours to apply), then connect again.',
+      );
+    }
     if (response.status === 403 && ALLOWLIST_MESSAGE.test(message || '')) {
       throw new AppError(
         'not_allowlisted',
