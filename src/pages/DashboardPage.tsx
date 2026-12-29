@@ -6,10 +6,10 @@ import {
   CheckCircle2,
   Circle,
   ListMusic,
+  ListPlus,
   Megaphone,
   Music2,
   Plus,
-  Sparkles,
   Upload,
   Users,
 } from 'lucide-react';
@@ -63,22 +63,22 @@ export function DashboardPage() {
       <PageHeader
         eyebrow={new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}
         title={`${greeting()}, ${firstName}`}
-        description="Here is what is happening across your MixSongs workspace."
+        description="An overview of your playlists, artists and campaigns."
         actions={
           <>
             <Link to="/playlists/new">
               <Button variant="outline"><Plus className="h-4 w-4" /> New playlist</Button>
             </Link>
             <Link to="/smart-playlist">
-              <Button><Sparkles className="h-4 w-4" /> Smart builder</Button>
+              <Button><ListPlus className="h-4 w-4" /> Smart builder</Button>
             </Link>
           </>
         }
       />
 
       {connectionLoaded && !connection.connected ? (
-        <div className="mb-6 flex flex-col gap-4 rounded-2xl border border-primary/25 bg-gradient-to-r from-primary/10 via-card to-card p-5 sm:flex-row sm:items-center">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/15 text-primary">
+        <div className="mb-6 flex flex-col gap-4 rounded-xl border border-border bg-card p-5 sm:flex-row sm:items-center">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-elevated text-muted">
             <Music2 className="h-5 w-5" aria-hidden />
           </div>
           <div className="min-w-0 flex-1">
@@ -87,8 +87,8 @@ export function DashboardPage() {
             </h2>
             <p className="mt-1 text-sm text-muted">
               {connection.needsReauth
-                ? 'Your authorization expired or was revoked. Workspace data is intact — reconnect to manage playlists again.'
-                : 'MixSongs needs your permission to read and manage playlists. Tokens stay on the server, never in your browser.'}
+                ? 'Your Spotify access expired or was revoked. Reconnect to manage playlists again; your saved items are unchanged.'
+                : 'Give MixSongs permission to read and manage your playlists. You can disconnect at any time.'}
             </p>
           </div>
           <ConnectSpotifyButton returnTo="/dashboard" label={connection.needsReauth ? 'Reconnect Spotify' : 'Connect Spotify'} />
@@ -100,10 +100,10 @@ export function DashboardPage() {
           <div className="sm:col-span-2 xl:col-span-4"><SkeletonCards count={4} className="xl:grid-cols-4" /></div>
         ) : (
           <>
-            <StatCard label="Workspace playlists" value={formatNumber(playlists.data.length)} hint={`${playlists.data.filter((p) => p.isOwned).length} owned by you`} icon={ListMusic} tone="primary" />
-            <StatCard label="Saved tracks" value={formatNumber(tracks.data.length)} hint="In your MixSongs track library" icon={Music2} />
-            <StatCard label="Managed artists" value={formatNumber(artists.data.length)} hint="Tracked in your workspace" icon={Users} />
-            <StatCard label="Campaign visits" value={formatNumber(totalVisits)} hint={`${activeCampaigns.length} active ${activeCampaigns.length === 1 ? 'campaign' : 'campaigns'} · landing-page views`} icon={Megaphone} />
+            <StatCard label="Playlists" value={formatNumber(playlists.data.length)} hint={`${playlists.data.filter((p) => p.isOwned).length} owned by you`} icon={ListMusic} />
+            <StatCard label="Saved tracks" value={formatNumber(tracks.data.length)} hint="In your track library" icon={Music2} />
+            <StatCard label="Artists" value={formatNumber(artists.data.length)} hint="Artists you manage" icon={Users} />
+            <StatCard label="Campaign visits" value={formatNumber(totalVisits)} hint={`${activeCampaigns.length} active ${activeCampaigns.length === 1 ? 'campaign' : 'campaigns'}`} icon={Megaphone} />
           </>
         )}
       </div>
@@ -115,7 +115,7 @@ export function DashboardPage() {
             <CardHeader>
               <div>
                 <CardTitle>Recent playlists</CardTitle>
-                <p className="mt-1 text-sm text-muted">Playlists synced to your MixSongs workspace.</p>
+                <p className="mt-1 text-sm text-muted">Playlists synced to your account.</p>
               </div>
               <Link to="/playlists" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
                 View all <ArrowRight className="h-4 w-4" />
@@ -129,7 +129,7 @@ export function DashboardPage() {
               ) : recentPlaylists.length === 0 ? (
                 <EmptyState
                   icon={ListMusic}
-                  title="No playlists in your workspace yet"
+                  title="No playlists yet"
                   description="Open My Playlists to browse your Spotify library and sync the ones you want to manage."
                   action={
                     <Link to="/playlists"><Button size="sm">Browse Spotify playlists</Button></Link>
@@ -165,10 +165,10 @@ export function DashboardPage() {
             <Card>
               <CardHeader>
                 <div>
-                  <CardTitle>Workspace activity</CardTitle>
-                  <p className="mt-1 text-sm text-muted">Logged events, last 14 days.</p>
+                  <CardTitle>Activity</CardTitle>
+                  <p className="mt-1 text-sm text-muted">Events logged in the last 14 days.</p>
                 </div>
-                <Badge tone="neutral">MixSongs-calculated</Badge>
+                <Badge tone="neutral">Last 14 days</Badge>
               </CardHeader>
               <CardContent>
                 {activity.data.length === 0 ? (
@@ -202,7 +202,7 @@ export function DashboardPage() {
               <CardHeader>
                 <div>
                   <CardTitle>Latest activity</CardTitle>
-                  <p className="mt-1 text-sm text-muted">Your most recent workspace actions.</p>
+                  <p className="mt-1 text-sm text-muted">Your most recent actions.</p>
                 </div>
                 <Link to="/activity" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
                   History <ArrowRight className="h-4 w-4" />
@@ -247,7 +247,7 @@ export function DashboardPage() {
             <CardContent className="grid grid-cols-2 gap-2.5">
               {[
                 { to: '/playlists/new', label: 'New playlist', icon: Plus },
-                { to: '/smart-playlist', label: 'Smart builder', icon: Sparkles },
+                { to: '/smart-playlist', label: 'Smart builder', icon: ListPlus },
                 { to: '/artists', label: 'Find artists', icon: Users },
                 { to: '/tracks', label: 'Track library', icon: Music2 },
                 { to: '/campaigns/new', label: 'New campaign', icon: Megaphone },

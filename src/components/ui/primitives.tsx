@@ -16,16 +16,15 @@ export function Spinner({ className, label }: { className?: string; label?: stri
 
 // ── Button ─────────────────────────────────────────────────────────────────
 const buttonVariants = cva(
-  'inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]',
+  'inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {
-        primary:
-          'bg-primary text-primary-foreground shadow-[0_8px_24px_-10px_rgb(var(--primary)/0.8)] hover:brightness-105',
+        primary: 'bg-primary text-primary-foreground hover:bg-primary/90',
         secondary: 'bg-elevated text-foreground hover:bg-elevated/70',
-        outline: 'border border-border bg-transparent text-foreground hover:border-primary/40 hover:bg-primary/5',
+        outline: 'border border-border bg-card text-foreground hover:bg-elevated',
         ghost: 'text-muted hover:bg-elevated hover:text-foreground',
-        destructive: 'bg-destructive text-white hover:brightness-110',
+        destructive: 'bg-destructive text-white hover:bg-destructive/90',
         'destructive-outline': 'border border-destructive/40 text-destructive hover:bg-destructive/10',
         spotify: 'bg-[#1DB954] text-black hover:bg-[#1ed760]',
         link: 'h-auto p-0 text-primary underline-offset-4 hover:underline',
@@ -34,7 +33,7 @@ const buttonVariants = cva(
         xs: 'h-7 px-2.5 text-xs',
         sm: 'h-8 px-3 text-[13px]',
         md: 'h-10 px-4',
-        lg: 'h-12 px-6 text-base',
+        lg: 'h-11 px-5 text-sm',
         icon: 'h-9 w-9 p-0',
         'icon-sm': 'h-8 w-8 p-0',
       },
@@ -69,13 +68,13 @@ export { buttonVariants };
 
 // ── Badge ──────────────────────────────────────────────────────────────────
 const badgeVariants = cva(
-  'inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold leading-5 tracking-wide',
+  'inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-medium leading-5',
   {
     variants: {
       tone: {
-        neutral: 'border-border bg-elevated/70 text-muted',
+        neutral: 'border-border bg-elevated text-muted',
         green: 'border-primary/25 bg-primary/10 text-primary',
-        amber: 'border-amber-500/25 bg-amber-500/10 text-amber-500 dark:text-amber-300',
+        amber: 'border-amber-500/25 bg-amber-500/10 text-amber-600 dark:text-amber-300',
         blue: 'border-sky-500/25 bg-sky-500/10 text-sky-600 dark:text-sky-300',
         red: 'border-destructive/25 bg-destructive/10 text-destructive',
         purple: 'border-violet-500/25 bg-violet-500/10 text-violet-600 dark:text-violet-300',
@@ -244,9 +243,9 @@ export function EmptyState({
   className?: string;
 }) {
   return (
-    <div className={cn('flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card/40 px-6 py-14 text-center', className)}>
+    <div className={cn('flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-card/40 px-6 py-14 text-center', className)}>
       {Icon ? (
-        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
           <Icon className="h-6 w-6" aria-hidden />
         </div>
       ) : null}
@@ -273,12 +272,12 @@ export function ErrorState({
     <div
       role="alert"
       className={cn(
-        'flex flex-col items-center justify-center rounded-2xl border border-destructive/25 bg-destructive/5 px-6 text-center',
+        'flex flex-col items-center justify-center rounded-xl border border-destructive/25 bg-destructive/5 px-6 text-center',
         compact ? 'py-6' : 'py-12',
         className,
       )}
     >
-      <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-destructive/10 text-destructive">
+      <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-destructive/10 text-destructive">
         <AlertTriangle className="h-5 w-5" aria-hidden />
       </div>
       <h3 className="font-display text-base font-semibold text-foreground">{info.title}</h3>
@@ -319,7 +318,7 @@ export function PageHeader({
   return (
     <div className={cn('mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between', className)}>
       <div className="min-w-0">
-        {eyebrow ? <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-primary">{eyebrow}</p> : null}
+        {eyebrow ? <p className="mb-1 text-sm font-medium text-muted">{eyebrow}</p> : null}
         <h1 className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{title}</h1>
         {description ? <p className="mt-1.5 max-w-2xl text-sm text-muted">{description}</p> : null}
       </div>
@@ -414,16 +413,16 @@ export function StatCard({
   tone?: 'default' | 'primary';
 }) {
   return (
-    <div className={cn('surface relative overflow-hidden p-5', tone === 'primary' && 'border-primary/25 bg-gradient-to-br from-primary/10 via-card to-card')}>
+    <div className="surface p-5">
       <div className="flex items-start justify-between gap-3">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">{label}</p>
+        <p className="text-sm font-medium text-muted">{label}</p>
         {Icon ? (
-          <span className={cn('flex h-8 w-8 items-center justify-center rounded-xl', tone === 'primary' ? 'bg-primary/15 text-primary' : 'bg-elevated text-muted')}>
+          <span className={cn('flex h-8 w-8 items-center justify-center rounded-lg', tone === 'primary' ? 'bg-primary/10 text-primary' : 'bg-elevated text-muted')}>
             <Icon className="h-4 w-4" aria-hidden />
           </span>
         ) : null}
       </div>
-      <p className="tabular mt-2 font-display text-3xl font-bold tracking-tight text-foreground">{value}</p>
+      <p className="tabular mt-2 font-display text-3xl font-semibold tracking-tight text-foreground">{value}</p>
       {hint ? <div className="mt-1.5 text-xs text-muted">{hint}</div> : null}
     </div>
   );

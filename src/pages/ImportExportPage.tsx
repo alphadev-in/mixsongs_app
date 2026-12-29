@@ -18,7 +18,6 @@ import {
   Loader2,
   Music2,
   RefreshCw,
-  Sparkles,
   Upload,
   XCircle,
 } from 'lucide-react';
@@ -121,7 +120,7 @@ function ImportPlaylistCard() {
       <CardContent className="space-y-4">
         {connectionLoaded && !connected ? (
           <div className="flex flex-col gap-3 rounded-xl border border-border bg-background/40 p-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-sm text-muted">Connect Spotify to import playlists. You can keep exporting your workspace data without a connection.</p>
+            <p className="text-sm text-muted">Connect Spotify to import playlists. You can keep exporting your data without a connection.</p>
             <ConnectSpotifyButton returnTo="/import-export" size="sm" />
           </div>
         ) : null}
@@ -140,7 +139,7 @@ function ImportPlaylistCard() {
         </form>
         {error ? <InlineError error={new Error(error)} /> : null}
         {details ? (
-          <div className="flex flex-col gap-3 rounded-2xl border border-primary/25 bg-primary/5 p-4 sm:flex-row sm:items-center">
+          <div className="flex flex-col gap-3 rounded-xl border border-primary/25 bg-primary/5 p-4 sm:flex-row sm:items-center">
             <Cover src={details.coverImage} name={details.name} className="h-16 w-16" />
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
@@ -443,7 +442,7 @@ function ImportTrackListCard() {
                   <Button variant="outline" size="sm" onClick={() => { cancelRef.current = true; }}>Stop</Button>
                 ) : (
                   <Button size="sm" variant="outline" onClick={() => void resolveAll()} disabled={!connected || rows.length === 0}>
-                    <Sparkles className="h-3.5 w-3.5" /> {pendingCount === rows.length ? 'Match with Spotify' : 'Re-run matching'}
+                    <Music2 className="h-3.5 w-3.5" /> {pendingCount === rows.length ? 'Match with Spotify' : 'Re-run matching'}
                   </Button>
                 )}
               </div>
@@ -645,7 +644,7 @@ function ExportCard() {
         <div>
           <CardTitle className="flex items-center gap-2"><ArrowDownUp className="h-4 w-4 text-primary" /> Export your workspace</CardTitle>
           <CardDescription>
-            Download your MixSongs workspace data as spreadsheet-friendly CSV files or a complete JSON backup. Exports never include Spotify tokens or secrets.
+            Download your MixSongs data as spreadsheet-friendly CSV files or a complete JSON backup.
           </CardDescription>
         </div>
       </CardHeader>
@@ -659,7 +658,7 @@ function ExportCard() {
 
         <div className="grid gap-3 md:grid-cols-2">
           {items.map((item) => (
-            <div key={item.key} className="flex items-start gap-3 rounded-2xl border border-border bg-background/40 p-4">
+            <div key={item.key} className="flex items-start gap-3 rounded-xl border border-border bg-background/40 p-4">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                 <item.icon className="h-5 w-5" aria-hidden />
               </div>
@@ -675,7 +674,7 @@ function ExportCard() {
               </div>
             </div>
           ))}
-          <div className="flex items-start gap-3 rounded-2xl border border-primary/25 bg-primary/5 p-4 md:col-span-2">
+          <div className="flex items-start gap-3 rounded-xl border border-primary/25 bg-primary/5 p-4 md:col-span-2">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
               <FileJson className="h-5 w-5" aria-hidden />
             </div>
@@ -698,7 +697,7 @@ function ExportCard() {
         </div>
 
         <div className="rounded-xl border border-border bg-background/40 p-3 text-[11px] leading-relaxed text-muted">
-          <span className="font-semibold text-foreground">What is not included:</span> Spotify access or refresh tokens (they never reach your browser), playlist track caches (open a playlist and export its tracks there), and anything Spotify does not provide to MixSongs. Campaign visits are landing-page views counted by MixSongs, not Spotify streams.
+          <span className="font-semibold text-foreground">What is not included:</span> playlist track caches (open a playlist and export its tracks there) and data Spotify does not provide to MixSongs. Campaign views count opens of your MixSongs landing pages.
         </div>
       </CardContent>
     </Card>
@@ -720,7 +719,7 @@ export function ImportExportPage() {
       <PageHeader
         eyebrow="Create & Move"
         title="Import & export"
-        description="Bring playlists and track lists into MixSongs, and take your workspace data with you in CSV or JSON. Imports are matched against real Spotify data — nothing is invented."
+        description="Bring playlists and track lists into MixSongs, and export your data in CSV or JSON."
       />
 
       {anyError ? (
@@ -743,7 +742,7 @@ export function ImportExportPage() {
               {[
                 { icon: Link2, title: 'Spotify playlist links', text: 'Any public, private or collaborative playlist your Spotify account can access. Added to your workspace with live metadata.' },
                 { icon: ListPlus, title: 'Track lists (CSV, JSON, plain text)', text: `Up to ${MAX_IMPORT_ROWS} rows per batch. Each row is matched via Spotify search and can be appended to a playlist you own.` },
-                { icon: ArrowDownUp, title: 'Exports', text: 'Playlists, saved tracks, artists, campaigns, activity and a full JSON backup — generated in your browser from your workspace data.' },
+                { icon: ArrowDownUp, title: 'Exports', text: 'Playlists, saved tracks, artists, campaigns, activity and a full JSON backup — generated in your browser from your MixSongs data.' },
               ].map((item) => (
                 <div key={item.title} className="flex gap-3 rounded-xl border border-border bg-background/40 p-3">
                   <item.icon className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
@@ -754,7 +753,7 @@ export function ImportExportPage() {
                 </div>
               ))}
               <p className="pt-1 text-[11px] leading-relaxed text-muted">
-                Importing a playlist only adds a reference and metadata cache to your workspace. To copy its tracks into a new playlist, open it and use “Save to library” or the Smart Builder's copy tools. Spotify does not allow deleting playlists through its API, so MixSongs can only unfollow them.
+                Importing a playlist adds it to your MixSongs playlists. To copy its tracks into a new playlist, open it and use “Save to library” or the Smart Builder. Spotify does not let apps delete playlists, so MixSongs can only unfollow them from your account.
               </p>
             </CardContent>
           </Card>

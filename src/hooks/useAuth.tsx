@@ -47,13 +47,13 @@ export function authErrorMessage(error: unknown): string {
       case 'auth/account-exists-with-different-credential':
         return 'This email is already registered with a different sign-in method. Use email and password instead.';
       case 'auth/operation-not-allowed':
-        return 'This sign-in method is not enabled. Enable it in the Firebase Console → Authentication → Sign-in method.';
+        return 'This sign-in method is not available right now. Please try another method.';
       case 'auth/network-request-failed':
         return 'Network error. Check your connection and try again.';
       case 'auth/unauthorized-domain':
-        return 'This domain is not authorized for Firebase Authentication. Add it in Firebase Console → Authentication → Settings → Authorized domains.';
+        return 'Sign-in is not available from this address right now. Please try again later.';
       default:
-        return error.message.replace(/^Firebase:\s*/, '');
+        return 'We could not complete that request. Please try again.';
     }
   }
   if (error instanceof Error) return error.message;

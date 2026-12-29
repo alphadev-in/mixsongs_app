@@ -63,13 +63,10 @@ export function Topbar() {
           connection.connected ? (
             <Link
               to="/spotify"
-              className="hidden items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary transition hover:bg-primary/15 sm:inline-flex"
+              className="hidden items-center gap-2 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-medium text-muted transition hover:text-foreground sm:inline-flex"
               title={`Spotify account: ${connection.displayName ?? 'connected'}`}
             >
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
-              </span>
+              <span className="h-2 w-2 rounded-full bg-primary" />
               Spotify connected
             </Link>
           ) : connection.needsReauth ? (

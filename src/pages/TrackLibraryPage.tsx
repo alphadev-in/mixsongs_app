@@ -375,7 +375,7 @@ export function TrackLibraryPage() {
         <EmptyState
           icon={Music2}
           title="Connect Spotify to search tracks"
-          description="Track search uses Spotify's Web API. Connect your account from the dashboard or Spotify settings."
+          description="Connect your Spotify account to search Spotify and add tracks to your library."
           action={<Link to="/spotify"><Button variant="outline">Spotify connection</Button></Link>}
         />
       ) : (

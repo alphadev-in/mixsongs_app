@@ -20,7 +20,6 @@ import {
   Megaphone,
   Music2,
   RefreshCw,
-  Sparkles,
   TrendingUp,
   Users,
 } from 'lucide-react';
@@ -189,8 +188,8 @@ export function AnalyticsPage() {
     <div>
       <PageHeader
         eyebrow="Growth"
-        title="Workspace analytics"
-        description="Real numbers only: what you changed in MixSongs, what is in your workspace, and how many people opened your campaign landing pages."
+        title="Analytics"
+        description="See what you have added and changed, what is saved in your account, and how many people opened your campaign pages."
         actions={
           <>
             <Segmented<RangeDays>
@@ -210,14 +209,14 @@ export function AnalyticsPage() {
       {dataEmpty && (playlists.loaded || tracks.loaded || activity.loaded) ? (
         <EmptyState
           icon={BarChart3}
-          title="No workspace data to analyze yet"
-          description="Connect Spotify, sync a playlist, save some tracks or launch a campaign. Analytics fill in automatically from your real activity."
+          title="No data to analyse yet"
+          description="Connect Spotify, sync a playlist, save some tracks or launch a campaign. Your reports will appear here automatically."
           action={<Link to="/dashboard"><Button>Go to dashboard</Button></Link>}
         />
       ) : (
         <>
           <div className="mb-5 flex flex-wrap items-center gap-2 rounded-xl border border-border bg-card/60 px-4 py-3 text-xs text-muted">
-            <InfoTip label="MixSongs-calculated metrics come from your own workspace and activity log (the most recent 500 events). They are not Spotify streams, listeners or follower counts.">
+            <InfoTip label="Metrics are calculated from your account activity (the most recent 500 events). Campaign views count opens of your MixSongs landing pages, not Spotify streams or listeners.">
               <span className="inline-flex cursor-help items-center gap-1 font-medium text-foreground">How these numbers are calculated <span className="text-muted">ⓘ</span></span>
             </InfoTip>
             <span className="hidden h-3 w-px bg-border sm:block" />
@@ -246,7 +245,7 @@ export function AnalyticsPage() {
               hint={
                 <span>
                   {publicError ? 'All-time visits (per-day data unavailable) · ' : `Last ${days} days across ${campaigns.length} campaign${campaigns.length === 1 ? '' : 's'} · `}
-                  <Badge tone="neutral">Landing pages, not streams</Badge>
+                  <Badge tone="neutral">Landing-page views</Badge>
                 </span>
               }
               icon={Megaphone}
@@ -291,7 +290,7 @@ export function AnalyticsPage() {
                   </div>
                 )}
                 <p className="mt-3 text-[11px] leading-relaxed text-muted">
-                  Only actions performed through MixSongs are logged. Changes made directly in Spotify or another tool are not visible here — Spotify's Web API does not provide a per-playlist change history.
+                  Only actions performed through MixSongs are logged. Changes made directly in Spotify are not recorded here.
                 </p>
               </CardContent>
             </Card>
@@ -334,7 +333,7 @@ export function AnalyticsPage() {
                 <div>
                   <CardTitle>Campaign landing-page visits</CardTitle>
                   <CardDescription>
-                    Daily views of your public campaign pages over the last {days} days. These are MixSongs page views — not Spotify streams, saves or listeners.
+                    Daily opens of your public campaign pages over the last {days} days.
                   </CardDescription>
                 </div>
                 <Badge tone="neutral">MixSongs-counted</Badge>
@@ -344,7 +343,7 @@ export function AnalyticsPage() {
                   <EmptyState
                     icon={Megaphone}
                     title="No campaigns yet"
-                    description="Create a campaign landing page for a playlist to start seeing real landing-page visits here."
+                    description="Create a campaign landing page for a playlist to start seeing visits here."
                     action={<Link to="/campaigns/new"><Button size="sm" variant="outline">Create campaign</Button></Link>}
                     className="border-0 py-8"
                   />
@@ -487,12 +486,11 @@ export function AnalyticsPage() {
             </Card>
           </div>
 
-          <div className="mt-5 rounded-2xl border border-border bg-card/60 p-4 text-xs leading-relaxed text-muted">
-            <p className="font-semibold text-foreground">What MixSongs does not show — and why</p>
+          <div className="mt-5 rounded-xl border border-border bg-card p-4 text-xs leading-relaxed text-muted">
+            <p className="font-semibold text-foreground">About these reports</p>
             <p className="mt-1">
-              Spotify's Web API does not expose playlist streams, listener counts, skip rates or follower growth to apps like MixSongs. Rather than estimate them, MixSongs
-              only shows data it can verify: your workspace library (Spotify-provided) and your MixSongs activity and landing-page visits (MixSongs-calculated).
-              Tracks added or removed directly in Spotify are not in your activity log.
+              Reports combine information from your Spotify library with activity recorded in MixSongs. Campaign views count opens
+              of your MixSongs landing pages. Changes made directly in Spotify are not included in your activity history.
             </p>
           </div>
         </>

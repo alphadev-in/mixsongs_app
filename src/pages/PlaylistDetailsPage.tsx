@@ -400,7 +400,7 @@ export function PlaylistDetailsPage() {
       <SpotifyGate title="Connect Spotify to open this playlist" description="Playlist tracks are read live from Spotify. Connect your account to view, reorder and manage this playlist.">
         {detailsQuery.isLoading ? (
           <div className="surface flex flex-col gap-6 p-6 sm:flex-row">
-            <div className="skeleton h-40 w-40 rounded-2xl" />
+            <div className="skeleton h-40 w-40 rounded-xl" />
             <div className="flex-1 space-y-3">
               <div className="skeleton h-4 w-24" />
               <div className="skeleton h-9 w-2/3" />
@@ -413,10 +413,9 @@ export function PlaylistDetailsPage() {
         ) : (
           <>
             {/* Header */}
-            <div className="surface relative overflow-hidden p-5 sm:p-6">
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-primary/10 to-transparent" aria-hidden />
-              <div className="relative flex flex-col gap-5 sm:flex-row sm:items-end">
-                <Cover src={details.coverImage} name={details.name} className="h-36 w-36 rounded-2xl shadow-lift sm:h-44 sm:w-44" />
+            <div className="surface p-5 sm:p-6">
+              <div className="flex flex-col gap-5 sm:flex-row sm:items-end">
+                <Cover src={details.coverImage} name={details.name} className="h-36 w-36 rounded-xl shadow-lift sm:h-44 sm:w-44" />
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge tone={details.isOwned ? 'green' : 'neutral'}>{details.isOwned ? 'Owned by you' : `By ${details.ownerName}`}</Badge>
@@ -476,7 +475,7 @@ export function PlaylistDetailsPage() {
             </div>
 
             {truncated ? (
-              <div className="mt-4 flex items-start gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-700 dark:text-amber-200">
+              <div className="mt-4 flex items-start gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-700 dark:text-amber-200">
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
                 <p>
                   This playlist has {formatNumber(itemsTotal)} tracks. MixSongs loaded the first {formatNumber(items.length)} to stay within Spotify
@@ -683,7 +682,7 @@ export function PlaylistDetailsPage() {
                     </p>
                   ) : null}
                   {selectedItems.some((item) => item.track.isLocal) ? (
-                    <p className="text-xs text-muted">Local files cannot be removed through the Spotify API and will be skipped.</p>
+                    <p className="text-xs text-muted">Local files cannot be removed from Spotify playlists and will be skipped.</p>
                   ) : null}
                 </div>
               }
@@ -723,7 +722,7 @@ export function PlaylistDetailsPage() {
                   <p><span className="font-medium text-foreground">{details.name}</span> will be removed from <span className="font-medium text-foreground">Your Library</span> on Spotify.</p>
                   <p className="flex items-start gap-2 rounded-lg bg-amber-500/10 p-2.5 text-xs text-amber-700 dark:text-amber-200">
                     <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
-                    <span>Spotify's Web API has no delete-playlist endpoint. The playlist itself stays on Spotify and can still be opened from a direct link.</span>
+                    <span>The playlist itself stays on Spotify and can still be opened from a direct link.</span>
                   </p>
                 </div>
               }

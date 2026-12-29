@@ -1,7 +1,11 @@
 import type { ActivityCategory, CampaignStatus, SmartSortKey } from '@/types/models';
 
 export const APP_NAME = 'MixSongs';
-export const APP_TAGLINE = 'Your Music. Your Playlists. Your Control.';
+export const APP_TAGLINE = 'Playlist management for music teams.';
+
+export const COMPANY_NAME = 'Aelius Venture Limited';
+export const COMPANY_ADDRESS = '20 Red Lion St, London WC1R 4PS, United Kingdom';
+export const LEGAL_LAST_UPDATED = '29 December 2026';
 
 export interface ScopeInfo {
   scope: string;

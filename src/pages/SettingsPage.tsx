@@ -7,15 +7,16 @@ import {
   Check,
   Globe,
   Info,
+  ListPlus,
   Monitor,
   Moon,
+  Music2,
   Palette,
   RotateCcw,
   Save,
   Settings2,
   ShieldAlert,
   SlidersHorizontal,
-  Sparkles,
   Sun,
   UserRound,
   Users,
@@ -172,9 +173,9 @@ export function SettingsPage() {
   return (
     <div className="pb-24">
       <PageHeader
-        eyebrow="Workspace"
+        eyebrow="Account"
         title="Settings"
-        description="Tune how MixSongs looks and behaves. Preferences are saved to your account — Spotify permissions and account details live on their own pages."
+        description="Choose how MixSongs looks and behaves. Preferences are saved to your account and follow you across devices."
       />
 
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_320px]">
@@ -183,8 +184,8 @@ export function SettingsPage() {
           <Card>
             <CardHeader>
               <div>
-                <CardTitle className="flex items-center gap-2"><Palette className="h-4 w-4 text-primary" /> Appearance</CardTitle>
-                <CardDescription>Choose how MixSongs looks on this account. Changing the theme previews it immediately — press Save to keep it.</CardDescription>
+                <CardTitle className="flex items-center gap-2"><Palette className="h-4 w-4 text-muted" /> Appearance</CardTitle>
+                <CardDescription>Choose how MixSongs looks on this account. Changing the theme previews it immediately; press Save to keep it.</CardDescription>
               </div>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -210,7 +211,7 @@ export function SettingsPage() {
                       onClick={() => update({ theme: option.value })}
                       aria-pressed={active}
                       className={cn(
-                        'group rounded-2xl border p-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60',
+                        'group rounded-xl border p-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60',
                         active ? 'border-primary/50 bg-primary/5' : 'border-border bg-background/40 hover:border-border hover:bg-elevated/40',
                       )}
                     >
@@ -230,7 +231,7 @@ export function SettingsPage() {
           <Card>
             <CardHeader>
               <div>
-                <CardTitle className="flex items-center gap-2"><Sparkles className="h-4 w-4 text-primary" /> New playlist defaults</CardTitle>
+                <CardTitle className="flex items-center gap-2"><ListPlus className="h-4 w-4 text-muted" /> New playlist defaults</CardTitle>
                 <CardDescription>Pre-fill the visibility switches on the Create Playlist page. You can always override them per playlist.</CardDescription>
               </div>
             </CardHeader>
@@ -274,7 +275,7 @@ export function SettingsPage() {
           <Card>
             <CardHeader>
               <div>
-                <CardTitle className="flex items-center gap-2"><SlidersHorizontal className="h-4 w-4 text-primary" /> Workspace behaviour</CardTitle>
+                <CardTitle className="flex items-center gap-2"><SlidersHorizontal className="h-4 w-4 text-muted" /> Workspace behaviour</CardTitle>
                 <CardDescription>Small adjustments to how lists and confirmations behave while you work.</CardDescription>
               </div>
             </CardHeader>
@@ -320,8 +321,8 @@ export function SettingsPage() {
           <Card>
             <CardHeader>
               <div>
-                <CardTitle className="flex items-center gap-2"><Settings2 className="h-4 w-4 text-primary" /> Related pages</CardTitle>
-                <CardDescription>Account, Spotify and data tools live in their own sections.</CardDescription>
+                <CardTitle className="flex items-center gap-2"><Settings2 className="h-4 w-4 text-muted" /> Related pages</CardTitle>
+                <CardDescription>Account, Spotify and data tools.</CardDescription>
               </div>
             </CardHeader>
             <CardContent className="space-y-2 p-4">
@@ -330,14 +331,14 @@ export function SettingsPage() {
                   to: '/profile',
                   icon: UserRound,
                   title: 'Profile',
-                  description: 'Name, photo URL, email and account details.',
+                  description: 'Name, photo, email and account details.',
                 },
                 {
                   to: '/spotify',
-                  icon: Sparkles,
+                  icon: Music2,
                   title: 'Spotify connection',
                   description: connectionLoaded && connection.connected
-                    ? `Connected as ${connection.displayName || connection.spotifyUserId || 'Spotify user'}. Manage scopes or disconnect.`
+                    ? `Connected as ${connection.displayName || connection.spotifyUserId || 'Spotify user'}. Manage or disconnect.`
                     : 'Connect or reconnect your Spotify account.',
                 },
                 {
@@ -373,15 +374,16 @@ export function SettingsPage() {
             </CardContent>
           </Card>
 
-          <div className="rounded-2xl border border-border bg-card/60 p-5">
-            <h2 className="flex items-center gap-2 font-display text-sm font-semibold text-foreground">
-              <Info className="h-4 w-4 text-primary" aria-hidden /> What is saved where?
-            </h2>
-            <ul className="mt-3 space-y-2 text-xs leading-relaxed text-muted">
-              <li><span className="font-medium text-foreground/90">Account:</span> preferences are stored under <code className="rounded bg-elevated px-1">users/&#123;uid&#125;/settings/preferences</code> in your own workspace.</li>
-              <li><span className="font-medium text-foreground/90">This browser:</span> the chosen theme is also cached locally so the first paint matches and there is no flash while loading.</li>
-              <li><span className="font-medium text-foreground/90">Spotify:</span> tokens never reach the browser. Connection status shown here comes from a read-only summary written by Cloud Functions.</li>
-            </ul>
+          <div className="rounded-xl border border-border bg-card p-5">
+            <h2 className="font-display text-sm font-semibold text-foreground">Your data</h2>
+            <p className="mt-2 text-xs leading-relaxed text-muted">
+              Your preferences are saved to your account. Your theme choice is also remembered on this device so the app loads in
+              the right appearance. Your Spotify connection is managed securely and can be disconnected at any time.
+            </p>
+            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs">
+              <Link to="/privacy" className="font-medium text-primary hover:underline">Privacy Policy</Link>
+              <Link to="/terms" className="font-medium text-primary hover:underline">Terms &amp; Conditions</Link>
+            </div>
           </div>
         </div>
       </div>

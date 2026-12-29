@@ -66,7 +66,7 @@ export function LoginPage() {
   return (
     <AuthLayout
       title="Welcome back"
-      subtitle="Sign in to your MixSongs workspace to manage playlists, artists and campaigns."
+      subtitle="Sign in to manage your playlists, artists and campaigns."
       footer={
         <>
           New to MixSongs?{' '}

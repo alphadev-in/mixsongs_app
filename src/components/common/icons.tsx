@@ -10,14 +10,8 @@ export function SpotifyIcon({ className }: { className?: string }) {
 
 export function LogoMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 40 40" className={cn('h-9 w-9', className)} aria-hidden>
-      <defs>
-        <linearGradient id="ms-logo-bg" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#1ED760" />
-          <stop offset="1" stopColor="#0E9F4F" />
-        </linearGradient>
-      </defs>
-      <rect width="40" height="40" rx="12" fill="url(#ms-logo-bg)" />
+    <svg viewBox="0 0 40 40" className={cn('h-8 w-8', className)} aria-hidden>
+      <rect width="40" height="40" rx="10" fill="#1ED760" />
       <g fill="#04140B">
         <rect x="8" y="17" width="3.2" height="9" rx="1.6" />
         <rect x="13.2" y="11" width="3.2" height="21" rx="1.6" />
@@ -34,10 +28,7 @@ export function Logo({ compact, className }: { compact?: boolean; className?: st
     <span className={cn('inline-flex items-center gap-2.5', className)}>
       <LogoMark />
       {!compact ? (
-        <span className="flex flex-col leading-none">
-          <span className="font-display text-[19px] font-bold tracking-tight text-foreground">MixSongs</span>
-          <span className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">Playlist control</span>
-        </span>
+        <span className="font-display text-[19px] font-bold tracking-tight text-foreground">MixSongs</span>
       ) : null}
     </span>
   );

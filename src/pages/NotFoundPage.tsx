@@ -3,13 +3,14 @@ import { ArrowLeft, Compass, LayoutDashboard, Music2, SearchX } from 'lucide-rea
 import { Logo } from '@/components/common/icons';
 import { Button } from '@/components/ui/primitives';
 import { useAuthStore } from '@/store/authStore';
+import { COMPANY_ADDRESS, COMPANY_NAME } from '@/lib/constants';
 
 export function NotFoundPage() {
   const user = useAuthStore((state) => state.user);
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <header className="border-b border-border/70">
+      <header className="border-b border-border">
         <div className="container flex h-16 items-center justify-between">
           <Link to={user ? '/dashboard' : '/'} className="focus-ring rounded-lg" aria-label="MixSongs home">
             <Logo />
@@ -20,20 +21,15 @@ export function NotFoundPage() {
         </div>
       </header>
 
-      <main className="relative flex flex-1 items-center justify-center overflow-hidden px-5 py-16">
-        <div className="pointer-events-none absolute inset-0" aria-hidden>
-          <div className="absolute left-1/2 top-1/3 h-[420px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/10 blur-3xl" />
-        </div>
-        <div className="relative w-full max-w-lg text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-border bg-card text-primary shadow-lift">
-            <SearchX className="h-7 w-7" aria-hidden />
+      <main className="flex flex-1 items-center justify-center px-5 py-16">
+        <div className="w-full max-w-lg text-center">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl border border-border bg-card text-muted">
+            <SearchX className="h-6 w-6" aria-hidden />
           </div>
-          <p className="mt-6 font-display text-7xl font-bold leading-none tracking-tight text-foreground sm:text-8xl">
-            4<span className="text-primary">0</span>4
-          </p>
-          <h1 className="mt-4 font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">This track skipped</h1>
-          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted">
-            The page you were looking for doesn't exist, moved, or the link was mistyped. Nothing in your workspace was changed.
+          <p className="mt-6 font-display text-6xl font-bold leading-none tracking-tight text-foreground">404</p>
+          <h1 className="mt-3 font-display text-2xl font-semibold tracking-tight text-foreground">Page not found</h1>
+          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted">
+            The page you were looking for doesn&rsquo;t exist, has moved, or the link was mistyped.
           </p>
 
           <div className="mt-7 flex flex-col items-center justify-center gap-2 sm:flex-row">
@@ -53,18 +49,17 @@ export function NotFoundPage() {
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-muted">
             <Link to="/" className="inline-flex items-center gap-1.5 transition hover:text-foreground">
-              <ArrowLeft className="h-3.5 w-3.5" /> Landing page
+              <ArrowLeft className="h-3.5 w-3.5" /> Home
             </Link>
-            <Link to="/tracks" className="transition hover:text-foreground">Track library</Link>
-            <Link to="/smart-playlist" className="transition hover:text-foreground">Smart builder</Link>
-            <Link to="/campaigns" className="transition hover:text-foreground">Campaigns</Link>
+            <Link to="/privacy" className="transition hover:text-foreground">Privacy Policy</Link>
+            <Link to="/terms" className="transition hover:text-foreground">Terms &amp; Conditions</Link>
           </div>
         </div>
       </main>
 
       <footer className="border-t border-border py-6">
         <div className="container text-center text-xs text-muted">
-          MixSongs · Not affiliated with or endorsed by Spotify.
+          © {new Date().getFullYear()} {COMPANY_NAME}. {COMPANY_ADDRESS}.
         </div>
       </footer>
     </div>

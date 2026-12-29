@@ -167,9 +167,9 @@ export function ActivityPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Workspace"
+        eyebrow="Account"
         title="Activity history"
-        description="A chronological log of what you and your team did in MixSongs: playlists, tracks, artists, smart builds, campaigns and imports. Changes made directly in Spotify are not recorded here."
+        description="A chronological log of playlists, tracks, artists, playlists you built, campaigns and imports. Changes made directly in Spotify are not recorded here."
         actions={
           <Button variant="outline" onClick={() => void downloadCsv()} disabled={filtered.length === 0}>
             <Download className="h-4 w-4" /> Export CSV ({filtered.length})
@@ -178,7 +178,7 @@ export function ActivityPage() {
       />
 
       {!preferences.activityLogging ? (
-        <div className="mb-5 flex flex-col gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-700 dark:text-amber-200 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mb-5 flex flex-col gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-700 dark:text-amber-200 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-2.5">
             <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
             <div>
@@ -326,7 +326,7 @@ export function ActivityPage() {
             ))}
           </div>
 
-          <div className="mt-6 flex flex-col items-center justify-between gap-3 rounded-2xl border border-border bg-card px-4 py-3 sm:flex-row">
+          <div className="mt-6 flex flex-col items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3 sm:flex-row">
             <span className="inline-flex items-center gap-2 text-xs text-muted">
               <ActivityIcon className="h-3.5 w-3.5" />
               Page {safePage} of {totalPages} · showing {(safePage - 1) * ACTIVITY_PAGE_SIZE + 1}–{Math.min(safePage * ACTIVITY_PAGE_SIZE, filtered.length)} of {filtered.length}

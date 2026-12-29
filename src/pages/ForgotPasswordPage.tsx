@@ -36,7 +36,7 @@ export function ForgotPasswordPage() {
   return (
     <AuthLayout
       title="Reset your password"
-      subtitle="Enter the email linked to your MixSongs account and we'll send you a secure reset link."
+      subtitle="Enter the email for your MixSongs account and we'll send you a link to reset your password."
       footer={
         <>
           Remembered it?{' '}
@@ -47,8 +47,8 @@ export function ForgotPasswordPage() {
       }
     >
       {sentTo ? (
-        <div className="rounded-2xl border border-primary/25 bg-primary/5 p-5 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/15 text-primary">
+        <div className="rounded-xl border border-border bg-card p-5 text-center">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-elevated text-primary">
             <MailCheck className="h-6 w-6" aria-hidden />
           </div>
           <h2 className="mt-4 font-display text-lg font-semibold text-foreground">Check your inbox</h2>

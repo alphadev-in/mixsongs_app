@@ -34,7 +34,7 @@ export function SpotifyCallbackPage() {
           new Error(
             oauthError === 'access_denied'
               ? 'Spotify authorization was cancelled. MixSongs needs your permission to manage playlists.'
-              : `Spotify returned an authorization error: ${oauthError}`,
+              : 'Spotify could not approve the connection. Please try again.',
           ),
         );
         setPhase('error');
@@ -44,14 +44,14 @@ export function SpotifyCallbackPage() {
       const code = params.get('code');
       const state = params.get('state');
       if (!code || !state) {
-        setError(new Error('This callback link is missing the authorization code. Start the connection again from MixSongs.'));
+        setError(new Error('This link is incomplete. Start the Spotify connection again from MixSongs.'));
         setPhase('error');
         return;
       }
       if (!session || session.state !== state) {
         setError(
           new Error(
-            'The Spotify sign-in response did not match this browser session. This can happen if the tab was closed or the link was opened elsewhere. Start the connection again.',
+            'This Spotify connection request has expired or was opened in another browser. Start the connection again from MixSongs.',
           ),
         );
         setPhase('error');
@@ -92,13 +92,11 @@ export function SpotifyCallbackPage() {
     <div className="mx-auto flex min-h-[60vh] max-w-xl flex-col items-center justify-center text-center">
       {phase === 'working' ? (
         <div className="surface w-full p-8">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-            <Music2 className="h-7 w-7 animate-pulse" aria-hidden />
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-elevated text-muted">
+            <Music2 className="h-7 w-7" aria-hidden />
           </div>
           <h1 className="mt-5 font-display text-xl font-semibold text-foreground">Finishing your Spotify connection</h1>
-          <p className="mt-2 text-sm text-muted">
-            Exchanging the authorization code on the server and storing your tokens securely. This only takes a moment.
-          </p>
+          <p className="mt-2 text-sm text-muted">This only takes a moment.</p>
           <div className="mt-6 flex justify-center">
             <Spinner label="Connecting…" />
           </div>

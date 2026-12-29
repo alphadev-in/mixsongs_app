@@ -12,13 +12,12 @@ import {
   FileText,
   Layers,
   ListMusic,
+  ListPlus,
   Loader2,
   Plus,
   Save,
   Scissors,
-  Sparkles,
   Trash2,
-  Wand2,
   X,
 } from 'lucide-react';
 import {
@@ -712,7 +711,7 @@ function BuildTab({
               <Button variant="ghost" size="sm" onClick={() => { setRules(() => ({ ...DEFAULT_SMART_RULES })); setResult(null); }}>Reset rules</Button>
               <Button variant="outline" size="sm" onClick={onSaveTemplate}><Save className="h-3.5 w-3.5" /> Save as template</Button>
               <Button onClick={() => void build()} loading={building} disabled={!spotifyConnected && rules.sourcePlaylistIds.length === 0 && rules.sourceArtistIds.length === 0}>
-                {!building ? <Sparkles className="h-4 w-4" /> : null} Build playlist ({sourceCount} {sourceCount === 1 ? 'source' : 'sources'})
+                {!building ? <ListPlus className="h-4 w-4" /> : null} Build playlist ({sourceCount} {sourceCount === 1 ? 'source' : 'sources'})
               </Button>
             </div>
             {!spotifyConnected ? (
@@ -741,9 +740,9 @@ function BuildTab({
               </div>
             ) : !result ? (
               <EmptyState
-                icon={Wand2}
-                title="Your smart playlist will appear here"
-                description="Pick your sources, adjust the rules and press Build. Every step runs on real Spotify and workspace data."
+                icon={ListPlus}
+                title="Your playlist will appear here"
+                description="Pick your sources, adjust the rules and press Build."
                 className="border-0 py-14"
               />
             ) : (
@@ -779,7 +778,7 @@ function BuildTab({
 
                 {result.tracks.length === 0 ? (
                   <EmptyState
-                    icon={Sparkles}
+                    icon={ListMusic}
                     title="No tracks matched all of your rules"
                     description="Nothing in the candidate pool passed every filter. Try removing a filter, widening a year range or adding another source."
                     className="border-0 py-8"
@@ -1435,7 +1434,7 @@ function TemplatesTab({
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-xl border border-border bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="font-display text-base font-semibold text-foreground">Reusable rule sets</p>
           <p className="mt-1 text-sm text-muted">Templates store the rules you configure in the Build tab — sources, filters and sorting. Load one to continue building.</p>
@@ -1445,7 +1444,7 @@ function TemplatesTab({
 
       {!templates.loaded ? (
         <div className="grid gap-4 md:grid-cols-2">
-          {[0, 1].map((index) => <Skeleton key={index} className="h-40 w-full rounded-2xl" />)}
+          {[0, 1].map((index) => <Skeleton key={index} className="h-40 w-full rounded-xl" />)}
         </div>
       ) : templates.error ? (
         <InlineError error={new Error(templates.error)} />
@@ -1475,7 +1474,7 @@ function TemplatesTab({
                 Updated {template.updatedAt ? template.updatedAt.toLocaleDateString() : '—'}
               </p>
               <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border pt-4">
-                <Button size="sm" onClick={() => onLoad(template)}><Wand2 className="h-3.5 w-3.5" /> Load into builder</Button>
+                <Button size="sm" onClick={() => onLoad(template)}><ListPlus className="h-3.5 w-3.5" /> Load into builder</Button>
                 <Button variant="outline" size="sm" loading={savingId === template.id} onClick={() => void overwrite(template)}>
                   {savingId !== template.id ? <Save className="h-3.5 w-3.5" /> : null} Overwrite with current rules
                 </Button>
@@ -1568,7 +1567,7 @@ export function SmartPlaylistPage() {
       <PageHeader
         eyebrow="Create & Move"
         title="Smart playlist builder"
-        description="Merge playlists, split them into parts, or build a new playlist from your own rules. Everything runs on real Spotify tracks and your workspace data."
+        description="Merge playlists, split them into parts, or build a new playlist from your own rules."
       />
 
       <div className="mb-5 overflow-x-auto pb-1">
@@ -1576,7 +1575,7 @@ export function SmartPlaylistPage() {
           value={tab}
           onChange={setTab}
           options={[
-            { value: 'build', label: <span className="inline-flex items-center gap-1.5"><Sparkles className="h-3.5 w-3.5" /> Build</span> },
+            { value: 'build', label: <span className="inline-flex items-center gap-1.5"><ListPlus className="h-3.5 w-3.5" /> Build</span> },
             { value: 'merge', label: <span className="inline-flex items-center gap-1.5"><Layers className="h-3.5 w-3.5" /> Merge</span> },
             { value: 'split', label: <span className="inline-flex items-center gap-1.5"><Scissors className="h-3.5 w-3.5" /> Split</span> },
             { value: 'templates', label: <span className="inline-flex items-center gap-1.5"><Save className="h-3.5 w-3.5" /> Templates</span> },

@@ -9,9 +9,9 @@ import {
   ExternalLink,
   Link2,
   ListMusic,
+  ListPlus,
   Music2,
   RefreshCw,
-  Sparkles,
   UserPlus,
   X,
 } from 'lucide-react';
@@ -220,9 +220,8 @@ export function ArtistDetailsPage() {
           <ErrorState error={artistQuery.error} onRetry={() => void artistQuery.refetch()} />
         ) : (
           <>
-            <div className="surface relative overflow-hidden p-5 sm:p-6">
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-primary/10 to-transparent" aria-hidden />
-              <div className="relative flex flex-col gap-5 sm:flex-row sm:items-end">
+            <div className="surface p-5 sm:p-6">
+              <div className="flex flex-col gap-5 sm:flex-row sm:items-end">
                 <Cover src={artist.image} name={artist.name} rounded="rounded-full" className="h-36 w-36 shadow-lift sm:h-44 sm:w-44" />
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
@@ -262,7 +261,7 @@ export function ArtistDetailsPage() {
                       </Button>
                     )}
                     <Button variant="outline" size="sm" onClick={() => navigate(`/smart-playlist?artist=${encodeURIComponent(artistId)}`)}>
-                      <Sparkles className="h-3.5 w-3.5" /> Use in Smart Builder
+                      <ListPlus className="h-3.5 w-3.5" /> Use in Smart Builder
                     </Button>
                   </div>
                 </div>
@@ -303,7 +302,7 @@ export function ArtistDetailsPage() {
                               href={album.externalUrl ?? `https://open.spotify.com/album/${album.id}`}
                               target="_blank"
                               rel="noreferrer"
-                              className="group rounded-2xl border border-border bg-background/40 p-3 transition hover:border-primary/35 hover:bg-elevated/50"
+                              className="group rounded-xl border border-border bg-background/40 p-3 transition hover:border-primary/35 hover:bg-elevated/50"
                             >
                               <Cover src={album.cover} name={album.name} className="aspect-square w-full rounded-xl" />
                               <div className="mt-3 flex items-start justify-between gap-2">

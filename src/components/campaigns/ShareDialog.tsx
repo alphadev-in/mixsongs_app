@@ -58,7 +58,7 @@ export function ShareDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent title={title} description={description ?? 'Share this landing page anywhere your audience hangs out.'}>
         <div className="flex flex-col items-center gap-4">
-          <div className="rounded-2xl border border-border bg-white p-3 shadow-card">
+          <div className="rounded-xl border border-border bg-white p-3 shadow-card">
             <canvas ref={canvasRef} width={220} height={220} className="h-[200px] w-[200px] rounded-lg" aria-label="QR code for the campaign link" />
           </div>
           <div className="flex w-full items-center gap-2 rounded-xl border border-border bg-background/60 p-1.5 pl-3">
@@ -81,8 +81,7 @@ export function ShareDialog({
           <p className="flex items-start gap-2 rounded-xl bg-elevated/60 p-3 text-xs leading-relaxed text-muted">
             <QrCode className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
             <span>
-              Visits are counted when someone opens this MixSongs landing page while the campaign is active. They are landing-page
-              views — not Spotify streams or listeners.
+              Views count opens of this landing page while the campaign is active.
             </span>
           </p>
         </div>

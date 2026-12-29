@@ -278,7 +278,7 @@ export function CampaignFormPage() {
     return (
       <div className="mx-auto max-w-3xl">
         <Skeleton className="h-8 w-48" />
-        <Skeleton className="mt-4 h-96 w-full rounded-2xl" />
+        <Skeleton className="mt-4 h-96 w-full rounded-xl" />
       </div>
     );
   }
@@ -312,7 +312,7 @@ export function CampaignFormPage() {
         description={
           isEdit
             ? 'Update the landing page content, dates and status. Visit counts are managed automatically by MixSongs while the campaign is active.'
-            : 'Create a public landing page for a playlist. Share the link or QR code and count real landing-page visits — not Spotify streams.'
+            : 'Create a public landing page for a playlist. Share the link or QR code and see how many people open it.'
         }
       />
 
@@ -479,7 +479,7 @@ export function CampaignFormPage() {
               </div>
             </CardHeader>
             <CardContent>
-              <div className="relative overflow-hidden rounded-2xl border border-border bg-background/40">
+              <div className="relative overflow-hidden rounded-xl border border-border bg-background/40">
                 {coverImageUrl ? (
                   <img src={coverImageUrl} alt="Campaign cover preview" className="aspect-[16/9] w-full object-cover" />
                 ) : selectedOption?.image ? (
@@ -490,7 +490,7 @@ export function CampaignFormPage() {
                     </span>
                   </>
                 ) : (
-                  <div className="flex aspect-[16/9] w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-primary/20 via-card to-card text-muted">
+                  <div className="flex aspect-[16/9] w-full flex-col items-center justify-center gap-2 bg-elevated text-muted">
                     <ImagePlus className="h-7 w-7" aria-hidden />
                     <span className="text-xs">No cover image yet</span>
                   </div>
@@ -520,7 +520,7 @@ export function CampaignFormPage() {
                 ) : null}
               </div>
               <p className="mt-2 text-[11px] leading-relaxed text-muted">
-                JPEG, PNG or WebP up to 2 MB. If no custom cover is set, the landing page uses the playlist's Spotify artwork. Removing a cover keeps the previously uploaded file in storage unless you save.
+                JPEG, PNG or WebP up to 2 MB. If no custom cover is set, the landing page uses the playlist&rsquo;s Spotify artwork.
               </p>
             </CardContent>
           </Card>
@@ -534,12 +534,12 @@ export function CampaignFormPage() {
               <Badge tone={CAMPAIGN_STATUS_META[status].tone}>{CAMPAIGN_STATUS_META[status].label}</Badge>
             </CardHeader>
             <CardContent>
-              <div className="overflow-hidden rounded-2xl border border-border bg-background">
+              <div className="overflow-hidden rounded-xl border border-border bg-background">
                 <div className="relative h-28 w-full">
                   {coverImageUrl || selectedOption?.image ? (
                     <img src={coverImageUrl || selectedOption?.image || ''} alt="" className="h-full w-full object-cover" />
                   ) : (
-                    <div className="h-full w-full bg-gradient-to-br from-primary/30 via-card to-card" />
+                    <div className="h-full w-full bg-elevated" />
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
                 </div>
@@ -559,7 +559,7 @@ export function CampaignFormPage() {
                   <div className="mt-3 inline-flex h-9 w-full items-center justify-center rounded-xl bg-[#1DB954] text-sm font-semibold text-black">
                     Open playlist on Spotify
                   </div>
-                  <p className="mt-2 text-center text-[10px] text-muted">Landing-page views are counted by MixSongs, not Spotify</p>
+                  <p className="mt-2 text-center text-[10px] text-muted">Counts opens of this campaign page</p>
                 </div>
               </div>
             </CardContent>
@@ -588,12 +588,12 @@ export function CampaignFormPage() {
                   </Link>
                 </div>
                 <p className="text-xs text-muted">
-                  <span className="font-semibold text-foreground">{existing.visitCount}</span> landing-page {existing.visitCount === 1 ? 'visit' : 'visits'} so far. These are page views counted by MixSongs while the campaign is active — not Spotify streams.
+                  <span className="font-semibold text-foreground">{existing.visitCount}</span> page {existing.visitCount === 1 ? 'view' : 'views'} so far. Views count opens of the campaign page while it is active.
                 </p>
               </CardContent>
             </Card>
           ) : (
-            <div className="rounded-2xl border border-border bg-card/60 p-4 text-xs leading-relaxed text-muted">
+            <div className="rounded-xl border border-border bg-card/60 p-4 text-xs leading-relaxed text-muted">
               <p className="font-semibold text-foreground">How visit counting works</p>
               <p className="mt-1">
                 After saving, your campaign gets a unique public link like <span className="font-mono text-foreground/80">/c/your-title-ab12c</span> and a QR code. MixSongs increments the visit counter once per visitor every 15 minutes while the campaign is active and today is between the start and end dates. Drafts, paused and completed campaigns never count visits.

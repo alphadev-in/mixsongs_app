@@ -113,7 +113,7 @@ export function clearPkceSession(): void {
 export async function startSpotifyAuthorization(returnTo = '/dashboard'): Promise<string> {
   const clientId = getSpotifyClientId();
   if (!clientId) {
-    throw new Error('Spotify is not configured. Set VITE_SPOTIFY_CLIENT_ID to enable Spotify connection.');
+    throw new Error('Spotify connection is temporarily unavailable. Please try again later.');
   }
   const verifier = generateCodeVerifier();
   const challenge = await generateCodeChallenge(verifier);

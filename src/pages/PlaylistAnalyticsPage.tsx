@@ -10,9 +10,9 @@ import {
   BarChart3,
   Info,
   ListMusic,
+  ListPlus,
   Music2,
   RefreshCw,
-  Sparkles,
   Users,
 } from 'lucide-react';
 import {
@@ -127,12 +127,11 @@ export function PlaylistAnalyticsPage() {
         <ArrowLeft className="h-4 w-4" /> Back to playlist
       </Link>
 
-      <div className="surface relative mb-6 overflow-hidden p-5">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-primary/10 to-transparent" aria-hidden />
-        <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center">
-          <Cover src={cover} name={name} className="h-20 w-20 rounded-2xl" />
+      <div className="surface mb-6 p-5">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+          <Cover src={cover} name={name} className="h-20 w-20 rounded-xl" />
           <div className="min-w-0 flex-1">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-primary">Playlist analytics</p>
+            <p className="text-sm font-medium text-muted">Playlist analytics</p>
             <h1 className="mt-1 truncate font-display text-2xl font-bold tracking-tight text-foreground">{name}</h1>
             <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-muted">
               <span>{formatNumber(trackCount)} {trackCount === 1 ? 'track' : 'tracks'}</span>
@@ -279,7 +278,7 @@ export function PlaylistAnalyticsPage() {
               </dl>
             )}
             <p className="mt-4 rounded-xl bg-elevated/60 p-3 text-[11px] leading-relaxed text-muted">
-              Spotify does not provide streams, listeners, saves or skip counts for playlists through the Web API, so none are shown.
+              Spotify does not provide stream, listener, save or skip counts for playlists, so these are not shown.
             </p>
           </CardContent>
         </Card>
@@ -351,11 +350,11 @@ export function PlaylistAnalyticsPage() {
               <CardTitle>Next moves</CardTitle>
               <CardDescription>Use this playlist as the source for something new.</CardDescription>
             </div>
-            <Sparkles className="h-4 w-4 text-primary" aria-hidden />
+            <ListPlus className="h-4 w-4 text-muted" aria-hidden />
           </CardHeader>
           <CardContent className="space-y-2.5">
             <Link to="/smart-playlist" className="flex items-center gap-3 rounded-xl border border-border bg-background/40 p-3 text-sm transition hover:border-primary/35 hover:bg-primary/5">
-              <Sparkles className="h-4 w-4 text-primary" aria-hidden />
+              <ListPlus className="h-4 w-4 text-muted" aria-hidden />
               <span className="flex-1"><span className="block font-medium text-foreground">Open Smart Builder</span><span className="block text-xs text-muted">Merge, split or filter this playlist.</span></span>
             </Link>
             <Link to="/campaigns/new" className="flex items-center gap-3 rounded-xl border border-border bg-background/40 p-3 text-sm transition hover:border-primary/35 hover:bg-primary/5">

@@ -177,7 +177,7 @@ export function ArtistsPage() {
         }
       />
 
-      <SpotifyGate title="Connect Spotify to manage artists" description="Artist search and metadata come from Spotify's Web API. Connect your account to add and refresh artists.">
+      <SpotifyGate title="Connect Spotify to manage artists" description="Connect your Spotify account to find artists and add them to your list.">
         <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <Segmented<TabKey>
             value={tab}
@@ -218,7 +218,7 @@ export function ArtistsPage() {
                 return (
                   <Card key={artist.id} className="surface-hover flex flex-col p-4">
                     <div className="flex items-start gap-3">
-                      <Avatar src={artist.image} name={artist.name} size="lg" className="rounded-2xl" />
+                      <Avatar src={artist.image} name={artist.name} size="lg" className="rounded-xl" />
                       <div className="min-w-0 flex-1">
                         <Link to={`/artists/${artist.spotifyArtistId}`} className="block">
                           <h3 className="truncate font-display text-base font-semibold text-foreground transition hover:text-primary">{artist.name}</h3>

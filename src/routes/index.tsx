@@ -25,6 +25,7 @@ import { ImportExportPage } from '@/pages/ImportExportPage';
 import { ActivityPage } from '@/pages/ActivityPage';
 import { SettingsPage } from '@/pages/SettingsPage';
 import { ProfilePage } from '@/pages/ProfilePage';
+import { PrivacyPolicyPage, TermsPage } from '@/pages/LegalPages';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 
 /** Reset scroll position when navigating to a new path. */
@@ -45,6 +46,8 @@ export const routes: RouteObject[] = [
       { path: '/login', element: <LoginPage /> },
       { path: '/register', element: <RegisterPage /> },
       { path: '/forgot-password', element: <ForgotPasswordPage /> },
+      { path: '/privacy', element: <PrivacyPolicyPage /> },
+      { path: '/terms', element: <TermsPage /> },
       { path: '/c/:slug', element: <PublicCampaignPage /> },
       { path: '/auth/spotify/callback', element: <SpotifyCallbackPage /> },
 

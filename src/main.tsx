@@ -25,30 +25,14 @@ const queryClient = new QueryClient({
   },
 });
 
-function SetupNotice() {
+function UnavailableNotice() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-5 py-12">
-      <div className="w-full max-w-lg rounded-3xl border border-border bg-card p-8 shadow-lift">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-primary">Setup required</p>
-        <h1 className="mt-2 font-display text-2xl font-bold tracking-tight text-foreground">Connect a Firebase project to run MixSongs</h1>
+      <div className="w-full max-w-md rounded-xl border border-border bg-card p-8">
+        <p className="text-sm font-semibold text-primary">MixSongs</p>
+        <h1 className="mt-2 font-display text-2xl font-bold tracking-tight text-foreground">We&rsquo;ll be right back</h1>
         <p className="mt-3 text-sm leading-relaxed text-muted">
-          The web app is missing its Firebase configuration. Copy <code className="rounded bg-elevated px-1.5 py-0.5 text-xs">.env.example</code> to{' '}
-          <code className="rounded bg-elevated px-1.5 py-0.5 text-xs">.env.local</code>, fill in the Firebase web app keys (and the Spotify client ID),
-          then restart the dev server. For local testing set <code className="rounded bg-elevated px-1.5 py-0.5 text-xs">VITE_USE_FIREBASE_EMULATORS=true</code>{' '}
-          and run the Firebase emulators.
-        </p>
-        <pre className="mt-4 overflow-x-auto rounded-xl border border-border bg-background/60 p-3 font-mono text-[11px] leading-relaxed text-muted">
-{`VITE_FIREBASE_API_KEY=…
-VITE_FIREBASE_AUTH_DOMAIN=your-project.firebaseapp.com
-VITE_FIREBASE_PROJECT_ID=your-project
-VITE_FIREBASE_STORAGE_BUCKET=your-project.appspot.com
-VITE_FIREBASE_MESSAGING_SENDER_ID=…
-VITE_FIREBASE_APP_ID=…
-VITE_SPOTIFY_CLIENT_ID=…`}
-        </pre>
-        <p className="mt-4 text-xs text-muted">
-          Deployment and Spotify setup steps are documented in <span className="font-medium text-foreground">README.md</span> and{' '}
-          <span className="font-medium text-foreground">docs/SETUP.md</span>.
+          MixSongs is temporarily unavailable. Please try again in a few minutes. If the problem continues, contact support.
         </p>
       </div>
     </div>
@@ -59,7 +43,7 @@ function Root() {
   if (!isFirebaseConfigured) {
     return (
       <ErrorBoundary>
-        <SetupNotice />
+        <UnavailableNotice />
       </ErrorBoundary>
     );
   }

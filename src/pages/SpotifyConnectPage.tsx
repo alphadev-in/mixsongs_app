@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
-import { AlertTriangle, CheckCircle2, Clock, KeyRound, RefreshCw, ShieldCheck, Unplug, XCircle } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { AlertTriangle, CalendarDays, CheckCircle2, ShieldCheck, Unplug, XCircle } from 'lucide-react';
 import { PageHeader, Avatar, Badge, Button, Card, CardContent, CardHeader, CardTitle, CardDescription, EmptyState } from '@/components/ui/primitives';
 import { ConfirmDialog } from '@/components/ui/dialog';
 import { ConnectSpotifyButton } from '@/components/common/ConnectSpotifyButton';
@@ -9,12 +9,16 @@ import { useToast } from '@/store/uiStore';
 import { disconnectSpotifyAccount } from '@/spotify/api';
 import { isSpotifyConfigured } from '@/spotify/pkce';
 import { SPOTIFY_SCOPES } from '@/lib/constants';
-import { formatDate, formatDateTime, relativeTime } from '@/lib/utils';
+import { formatDate, relativeTime } from '@/lib/utils';
 import { logActivity } from '@/services/activity';
 import { getErrorMessage } from '@/lib/errors';
 
+function planLabel(product: string): string {
+  if (!product) return '';
+  return product.charAt(0).toUpperCase() + product.slice(1);
+}
+
 export function SpotifyConnectPage() {
-  const navigate = useNavigate();
   const location = useLocation();
   const connection = useAuthStore((state) => state.connection);
   const loaded = useAuthStore((state) => state.connectionLoaded);
@@ -37,12 +41,12 @@ export function SpotifyConnectPage() {
         action: 'spotify.disconnected',
         category: 'spotify',
         title: 'Disconnected Spotify account',
-        description: 'Stored Spotify tokens were deleted from MixSongs.',
+        description: 'Spotify access was removed from MixSongs.',
         entityId: uid,
         entityType: 'spotify',
         metadata: {},
       });
-      success('Spotify disconnected', 'Your stored tokens were deleted. Workspace data is unchanged.');
+      success('Spotify disconnected', 'Your Spotify access has been removed. Your saved items are unchanged.');
     } catch (err) {
       toastError('Could not disconnect Spotify', getErrorMessage(err));
     } finally {
@@ -54,22 +58,15 @@ export function SpotifyConnectPage() {
   return (
     <div className="mx-auto max-w-4xl">
       <PageHeader
-        eyebrow="Integrations"
-        title="Spotify connection"
-        description="MixSongs uses Spotify's Authorization Code flow with PKCE. Your authorization code is exchanged on the server, and access and refresh tokens never reach the browser."
+        eyebrow="Connections"
+        title="Spotify"
+        description="Connect your Spotify account to sync playlists and manage artists and tracks in MixSongs. You can disconnect at any time."
       />
 
       {!configured ? (
-        <div className="mb-5 flex items-start gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-700 dark:text-amber-200">
+        <div className="mb-5 flex items-start gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-700 dark:text-amber-200">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-          <div>
-            <p className="font-semibold">Spotify is not configured for this build</p>
-            <p className="mt-1 leading-relaxed">
-              Set <code className="rounded bg-black/10 px-1 dark:bg-white/10">VITE_SPOTIFY_CLIENT_ID</code> for the web app and{' '}
-              <code className="rounded bg-black/10 px-1 dark:bg-white/10">SPOTIFY_CLIENT_ID</code> (plus{' '}
-              <code className="rounded bg-black/10 px-1 dark:bg-white/10">SPOTIFY_CLIENT_SECRET</code>) for Cloud Functions, then register your redirect URI in the Spotify Developer Dashboard.
-            </p>
-          </div>
+          <p className="leading-relaxed">Spotify connection is temporarily unavailable. Please try again later.</p>
         </div>
       ) : null}
 
@@ -78,9 +75,9 @@ export function SpotifyConnectPage() {
       ) : connection.connected ? (
         <div className="space-y-5">
           {connection.needsReauth ? (
-            <div className="flex items-start gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-700 dark:text-amber-200">
+            <div className="flex items-start gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-700 dark:text-amber-200">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-              <p>Spotify asked MixSongs to re-authorize this connection. Reconnect to keep using playlist features.</p>
+              <p>Your Spotify connection needs to be renewed. Reconnect to keep using playlist features.</p>
             </div>
           ) : null}
 
@@ -91,13 +88,14 @@ export function SpotifyConnectPage() {
                 <div className="flex flex-wrap items-center gap-2">
                   <h2 className="font-display text-xl font-semibold text-foreground">{connection.displayName || 'Spotify account'}</h2>
                   <Badge tone="green"><CheckCircle2 className="h-3 w-3" /> Connected</Badge>
-                  {connection.product ? <Badge tone="purple">{connection.product}</Badge> : null}
+                  {connection.product ? <Badge tone="neutral">{planLabel(connection.product)}</Badge> : null}
                 </div>
-                <p className="mt-1 text-sm text-muted">
-                  Spotify user ID: <span className="font-mono text-xs text-foreground/80">{connection.spotifyUserId ?? '—'}</span>
-                  {connection.country ? <> · Region: {connection.country}</> : null}
+                <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
+                  {connection.country ? <span>Region: {connection.country}</span> : null}
+                  <span className="inline-flex items-center gap-1.5">
+                    <CalendarDays className="h-3.5 w-3.5" /> Connected {connection.connectedAt ? formatDate(connection.connectedAt) : 'recently'}
+                  </span>
                 </p>
-                <p className="mt-1 text-xs text-muted">Connected {relativeTime(connection.connectedAt)}</p>
               </div>
               <div className="flex flex-wrap gap-2">
                 <ConnectSpotifyButton label="Reconnect" variant="outline" returnTo={`${location.pathname}${location.search}`} />
@@ -112,31 +110,26 @@ export function SpotifyConnectPage() {
             <Card>
               <CardHeader>
                 <div>
-                  <CardTitle>Session health</CardTitle>
-                  <CardDescription>Tokens are refreshed automatically on the server.</CardDescription>
+                  <CardTitle>Connection status</CardTitle>
+                  <CardDescription>Your Spotify access is kept active automatically.</CardDescription>
                 </div>
-                <RefreshCw className="h-4 w-4 text-muted" aria-hidden />
+                <ShieldCheck className="h-4 w-4 text-muted" aria-hidden />
               </CardHeader>
               <CardContent className="space-y-3 text-sm">
-                <div className="flex items-start justify-between gap-3">
-                  <span className="flex items-center gap-2 text-muted"><Clock className="h-4 w-4" /> Access token</span>
-                  <span className="text-right font-medium text-foreground">
-                    {connection.tokenExpiresAt ? `Renews around ${formatDateTime(connection.tokenExpiresAt)}` : '—'}
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-muted">Status</span>
+                  <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
+                    <span className="h-2 w-2 rounded-full bg-primary" /> Connected
                   </span>
                 </div>
-                <div className="flex items-start justify-between gap-3">
-                  <span className="flex items-center gap-2 text-muted"><RefreshCw className="h-4 w-4" /> Last refreshed</span>
-                  <span className="text-right font-medium text-foreground">{connection.lastRefreshedAt ? relativeTime(connection.lastRefreshedAt) : '—'}</span>
-                </div>
-                <div className="flex items-start justify-between gap-3">
-                  <span className="flex items-center gap-2 text-muted"><KeyRound className="h-4 w-4" /> Refresh token</span>
-                  <span className="text-right font-medium text-foreground">
-                    {connection.refreshTokenExpiresAt ? `Valid until ${formatDate(connection.refreshTokenExpiresAt)}` : '—'}
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-muted">Last checked</span>
+                  <span className="font-medium text-foreground">
+                    {connection.lastRefreshedAt ? relativeTime(connection.lastRefreshedAt) : 'Recently'}
                   </span>
                 </div>
-                <p className="rounded-xl bg-elevated/60 p-3 text-xs leading-relaxed text-muted">
-                  Spotify refresh tokens expire 180 days after authorization. After that — or if you revoke access in your Spotify
-                  account — you will be asked to reconnect.
+                <p className="rounded-lg bg-elevated/60 p-3 text-xs leading-relaxed text-muted">
+                  If your Spotify access expires or you revoke it in your Spotify account, you will be asked to reconnect here.
                 </p>
               </CardContent>
             </Card>
@@ -144,10 +137,9 @@ export function SpotifyConnectPage() {
             <Card>
               <CardHeader>
                 <div>
-                  <CardTitle>Granted permissions</CardTitle>
-                  <CardDescription>MixSongs only requests scopes its features use.</CardDescription>
+                  <CardTitle>Permissions</CardTitle>
+                  <CardDescription>MixSongs only asks for the access its features need.</CardDescription>
                 </div>
-                <ShieldCheck className="h-4 w-4 text-primary" aria-hidden />
               </CardHeader>
               <CardContent className="space-y-2.5">
                 {SPOTIFY_SCOPES.map((item) => {
@@ -163,7 +155,7 @@ export function SpotifyConnectPage() {
                         <p className="font-medium text-foreground">{item.label}</p>
                         <p className="text-xs leading-relaxed text-muted">
                           {item.description}
-                          {!ok ? ' — not granted; reconnect to allow.' : ''}
+                          {!ok ? ' Not granted. Reconnect to allow.' : ''}
                         </p>
                       </div>
                     </div>
@@ -174,18 +166,20 @@ export function SpotifyConnectPage() {
           </div>
 
           {missingScopes.length > 0 ? (
-            <div className="rounded-2xl border border-border bg-card p-4 text-sm text-muted">
-              Some permissions were not granted. Features that depend on them will show a permission message. Use <span className="font-medium text-foreground">Reconnect</span> and accept every requested scope.
+            <div className="rounded-xl border border-border bg-card p-4 text-sm text-muted">
+              Some permissions were not granted. Features that need them will show a permission message. Choose{' '}
+              <span className="font-medium text-foreground">Reconnect</span> and accept all requested permissions.
             </div>
           ) : null}
 
           <Card>
-            <CardContent className="flex flex-col gap-3 p-5 text-sm text-muted sm:flex-row sm:items-center">
+            <CardContent className="flex flex-col gap-3 p-5 text-sm text-muted sm:flex-row sm:items-start">
               <ShieldCheck className="h-5 w-5 shrink-0 text-primary" aria-hidden />
               <p className="leading-relaxed">
-                <span className="font-medium text-foreground">How your tokens are protected:</span> the authorization code is exchanged inside a
-                Cloud Function, access and refresh tokens are stored in a private Firestore collection that no client can read, and every
-                Spotify request is proxied through the same function. Disconnecting deletes the stored tokens immediately.
+                Disconnecting removes the Spotify access MixSongs stores. It does not change your Spotify playlists. More detail is
+                available in our{' '}
+                <Link to="/privacy" className="font-medium text-primary hover:underline">Privacy Policy</Link>, and our{' '}
+                <Link to="/terms" className="font-medium text-primary hover:underline">Terms &amp; Conditions</Link>.
               </p>
             </CardContent>
           </Card>
@@ -193,13 +187,11 @@ export function SpotifyConnectPage() {
       ) : (
         <div className="space-y-5">
           {connection.needsReauth ? (
-            <div className="flex items-start gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-700 dark:text-amber-200">
+            <div className="flex items-start gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-700 dark:text-amber-200">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
               <div>
-                <p className="font-semibold">Your Spotify authorization expired or was revoked</p>
-                <p className="mt-1 leading-relaxed">
-                  MixSongs deleted the invalid tokens. Reconnect to continue using Spotify features. Your workspace data is safe.
-                </p>
+                <p className="font-semibold">Your Spotify connection has expired</p>
+                <p className="mt-1 leading-relaxed">Reconnect to continue using Spotify features. Your saved items are safe.</p>
               </div>
             </div>
           ) : null}
@@ -215,12 +207,12 @@ export function SpotifyConnectPage() {
             <CardHeader>
               <div>
                 <CardTitle>What MixSongs will be able to do</CardTitle>
-                <CardDescription>Only these permissions are requested. You can revoke them anytime from your Spotify account.</CardDescription>
+                <CardDescription>Only these permissions are requested. You can revoke them at any time in your Spotify account.</CardDescription>
               </div>
             </CardHeader>
             <CardContent className="grid gap-3 sm:grid-cols-2">
               {SPOTIFY_SCOPES.map((item) => (
-                <div key={item.scope} className="rounded-xl border border-border bg-background/40 p-3">
+                <div key={item.scope} className="rounded-lg border border-border bg-background p-3">
                   <p className="text-sm font-medium text-foreground">{item.label}</p>
                   <p className="mt-0.5 text-xs leading-relaxed text-muted">{item.description}</p>
                 </div>
@@ -234,7 +226,7 @@ export function SpotifyConnectPage() {
         open={confirmOpen}
         onOpenChange={setConfirmOpen}
         title="Disconnect Spotify?"
-        description="MixSongs will delete its stored access and refresh tokens. Your Spotify playlists are not changed, and your MixSongs workspace (saved playlists, artists, tracks, campaigns, activity) is kept. You can reconnect at any time."
+        description="MixSongs will remove the Spotify access it stores. Your Spotify playlists will not be changed, and your saved playlists, artists, tracks, campaigns and activity will be kept. You can reconnect at any time."
         confirmLabel="Disconnect Spotify"
         destructive
         loading={disconnecting}

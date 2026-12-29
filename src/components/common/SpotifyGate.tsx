@@ -25,8 +25,8 @@ export function SpotifyGate({ children, title, description }: { children: ReactN
         description={
           description ??
           (needsReauth
-            ? 'Your Spotify authorization expired or was revoked. Reconnect to keep managing your playlists — your MixSongs workspace data stays intact.'
-            : 'This page uses live data from your Spotify account. Connect Spotify once and MixSongs will securely keep your session on the server.')
+            ? 'Your Spotify connection expired or was revoked. Reconnect to keep managing your playlists. Your saved items are unchanged.'
+            : 'Connect your Spotify account to use this page. You can disconnect at any time.')
         }
         action={<ConnectSpotifyButton returnTo={`${location.pathname}${location.search}`} label={needsReauth ? 'Reconnect Spotify' : 'Connect Spotify'} />}
       />

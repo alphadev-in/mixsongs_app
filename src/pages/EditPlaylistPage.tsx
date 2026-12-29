@@ -160,7 +160,7 @@ export function EditPlaylistPage() {
                 {formError ? <InlineError error={new Error(formError)} /> : null}
 
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-                  <Cover src={cover?.previewUrl ?? details.coverImage} name={name || details.name} className="h-28 w-28 rounded-2xl" />
+                  <Cover src={cover?.previewUrl ?? details.coverImage} name={name || details.name} className="h-28 w-28 rounded-xl" />
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-semibold text-foreground">Cover image</p>
                     <p className="mt-1 text-xs leading-relaxed text-muted">

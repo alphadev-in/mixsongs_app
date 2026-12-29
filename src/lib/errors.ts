@@ -90,20 +90,20 @@ export function normalizeFunctionError(error: unknown): AppClientError {
 }
 
 const DEFAULT_MESSAGES: Partial<Record<ClientErrorCode, string>> = {
-  reauth: 'Spotify needs to be reconnected.',
-  not_configured: 'Spotify is not configured on the server yet.',
-  not_allowlisted: 'This Spotify account is not allowlisted for the Spotify app.',
-  forbidden: 'Spotify denied this request.',
+  reauth: 'Reconnect your Spotify account to continue.',
+  not_configured: 'Spotify is temporarily unavailable. Please try again later.',
+  not_allowlisted: 'This Spotify account cannot be connected right now.',
+  forbidden: 'Spotify did not allow this request.',
   not_found: 'Spotify could not find this item.',
-  rate_limited: 'Spotify rate limit reached. Please wait a moment and try again.',
-  quota: 'Spotify API quota reached. Please try again later.',
+  rate_limited: 'Spotify is busy right now. Please wait a moment and try again.',
+  quota: 'Spotify is temporarily unavailable. Please try again later.',
   unavailable: 'Spotify is temporarily unavailable.',
-  invalid_request: 'The request was not valid.',
-  bad_request: 'Spotify rejected the request.',
+  invalid_request: 'This request could not be completed.',
+  bad_request: 'Spotify could not complete this request.',
   unauthenticated: 'Your session has expired. Please sign in again.',
-  internal: 'Something went wrong on the server.',
-  network: 'Network request failed.',
-  unknown: 'Something went wrong.',
+  internal: 'Something went wrong. Please try again.',
+  network: 'Check your connection and try again.',
+  unknown: 'Something went wrong. Please try again.',
 };
 
 export interface ErrorDescription {
@@ -120,17 +120,17 @@ export function describeError(error: unknown): ErrorDescription {
     case 'reauth':
       return { title: 'Reconnect Spotify', message: err.message, code: err.code, action: 'reconnect' };
     case 'not_configured':
-      return { title: 'Spotify setup required', message: err.message, code: err.code, action: 'setup' };
+      return { title: 'Spotify is unavailable', message: err.message || DEFAULT_MESSAGES.not_configured!, code: err.code, action: 'setup' };
     case 'not_allowlisted':
-      return { title: 'Spotify account not allowlisted', message: err.message, code: err.code, action: 'reconnect' };
+      return { title: 'Spotify connection unavailable', message: err.message || DEFAULT_MESSAGES.not_allowlisted!, code: err.code, action: 'reconnect' };
     case 'forbidden':
       return { title: 'Spotify permission required', message: err.message, code: err.code, action: 'none' };
     case 'not_found':
       return { title: 'Not available on Spotify', message: err.message, code: err.code, action: 'none' };
     case 'rate_limited':
-      return { title: 'Spotify rate limit reached', message: err.message, code: err.code, action: 'retry' };
+      return { title: 'Spotify is busy', message: err.message, code: err.code, action: 'retry' };
     case 'quota':
-      return { title: 'Spotify quota reached', message: err.message, code: err.code, action: 'none' };
+      return { title: 'Spotify is temporarily unavailable', message: err.message, code: err.code, action: 'none' };
     case 'unavailable':
       return { title: 'Spotify is temporarily unavailable', message: err.message, code: err.code, action: 'retry' };
     case 'invalid_request':

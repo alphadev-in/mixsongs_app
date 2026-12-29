@@ -50,7 +50,7 @@ export function RegisterPage() {
     setFormError(null);
     try {
       await signUp(values.name, values.email, values.password);
-      success('Account created', 'Welcome to MixSongs. Connect Spotify to unlock your playlists.');
+      success('Account created', 'Welcome to MixSongs. Connect Spotify to get started.');
       navigate('/dashboard', { replace: true });
     } catch (error) {
       setFormError(authErrorMessage(error));
@@ -73,8 +73,8 @@ export function RegisterPage() {
 
   return (
     <AuthLayout
-      title="Create your workspace"
-      subtitle="Free to start. Your workspace data stays private to your account."
+      title="Create your account"
+      subtitle="Free to start. Your data stays private to your account."
       footer={
         <>
           Already have an account?{' '}

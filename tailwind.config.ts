@@ -39,9 +39,9 @@ export default {
         '4xl': '2rem',
       },
       boxShadow: {
-        card: '0 1px 0 0 rgb(255 255 255 / 0.03) inset, 0 20px 40px -24px rgb(0 0 0 / 0.6)',
-        glow: '0 0 0 1px rgb(30 215 96 / 0.25), 0 12px 40px -12px rgb(30 215 96 / 0.45)',
-        lift: '0 24px 60px -28px rgb(0 0 0 / 0.75)',
+        card: '0 1px 2px 0 rgb(0 0 0 / 0.06), 0 1px 3px 0 rgb(0 0 0 / 0.04)',
+        glow: '0 0 0 1px rgb(30 215 96 / 0.2)',
+        lift: '0 12px 32px -16px rgb(0 0 0 / 0.35)',
       },
       keyframes: {
         'fade-in': {

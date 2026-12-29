@@ -162,7 +162,7 @@ export function CampaignsPage() {
       <PageHeader
         eyebrow="Growth"
         title="Campaign manager"
-        description="Give every playlist push its own public landing page with a shareable link and honest MixSongs visit counts. Visits measure page opens — they are not Spotify streams."
+        description="Create a public landing page for a playlist with a shareable link, QR code and page-view count."
         actions={
           <Link to="/campaigns/new">
             <Button><Plus className="h-4 w-4" /> New campaign</Button>
@@ -191,7 +191,7 @@ export function CampaignsPage() {
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <StatCard label="Campaigns" value={formatNumber(campaigns.data.length)} hint={`${formatNumber(counts.draft)} drafts · ${formatNumber(counts.completed)} completed`} icon={Megaphone} tone="primary" />
             <StatCard label="Active campaigns" value={formatNumber(stats.active)} hint={`${stats.liveNow} inside their date window right now`} icon={Play} />
-            <StatCard label="Landing-page visits" value={formatNumber(stats.visits)} hint={<span><Badge tone="neutral">MixSongs-counted</Badge> Not Spotify streams</span>} icon={Eye} />
+            <StatCard label="Page views" value={formatNumber(stats.visits)} hint="Opens of your campaign pages" icon={Eye} />
             <StatCard label="Share-ready links" value={formatNumber(campaigns.data.filter((campaign) => campaign.slug).length)} hint="Public pages at /c/{slug} with QR codes" icon={Share2} />
           </div>
 
@@ -228,8 +228,8 @@ export function CampaignsPage() {
                       {campaign.coverImageUrl || campaign.playlistImage ? (
                         <img src={campaign.coverImageUrl || campaign.playlistImage || ''} alt="" className="h-full w-full object-cover" referrerPolicy="no-referrer" />
                       ) : (
-                        <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary/25 via-card to-card">
-                          <Megaphone className="h-8 w-8 text-primary/70" aria-hidden />
+                        <div className="flex h-full w-full items-center justify-center bg-elevated">
+                          <Megaphone className="h-8 w-8 text-muted" aria-hidden />
                         </div>
                       )}
                       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />

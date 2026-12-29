@@ -30,7 +30,7 @@ function ToastCard({ item }: { item: ToastItem }) {
     <div
       role={item.variant === 'error' ? 'alert' : 'status'}
       className={cn(
-        'pointer-events-auto flex w-[min(92vw,380px)] items-start gap-3 rounded-2xl border bg-card/95 p-3.5 pr-2.5 shadow-lift backdrop-blur animate-slide-in-right',
+        'pointer-events-auto flex w-[min(92vw,380px)] items-start gap-3 rounded-xl border bg-card/95 p-3.5 pr-2.5 shadow-lift backdrop-blur animate-slide-in-right',
         STYLES[item.variant],
       )}
     >

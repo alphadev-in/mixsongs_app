@@ -21,7 +21,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       return;
     }
     const store = useWorkspaceStore.getState();
-    const toMessage = (error: Error) => error.message || 'Failed to load workspace data.';
+    const toMessage = (error: Error) => error.message || 'We could not load your data. Please try again.';
 
     const unsubs = [
       subscribeArtists(uid, store.setArtists, (error) => useWorkspaceStore.getState().setArtistsError(toMessage(error))),

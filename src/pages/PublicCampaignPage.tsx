@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import {
   ArrowRight,
   CalendarDays,
+  CheckCircle2,
   ExternalLink,
   Eye,
   Megaphone,
@@ -11,9 +12,9 @@ import {
   Radio,
   RefreshCw,
   ShieldCheck,
-  Sparkles,
 } from 'lucide-react';
 import { Logo } from '@/components/common/icons';
+import { COMPANY_ADDRESS, COMPANY_NAME } from '@/lib/constants';
 import { Badge, Button, Cover, Spinner } from '@/components/ui/primitives';
 import { subscribePublicCampaign } from '@/services/campaigns';
 import { trackCampaignVisit } from '@/spotify/api';
@@ -125,7 +126,7 @@ export function PublicCampaignPage() {
       <div className="flex min-h-screen flex-col bg-background">
         <PublicHeader />
         <main className="flex flex-1 items-center justify-center px-5 py-16">
-          <div className="w-full max-w-md rounded-3xl border border-destructive/25 bg-destructive/5 p-8 text-center">
+          <div className="w-full max-w-md rounded-xl border border-destructive/25 bg-destructive/5 p-8 text-center">
             <Megaphone className="mx-auto h-8 w-8 text-destructive" aria-hidden />
             <h1 className="mt-4 font-display text-2xl font-bold text-foreground">This campaign could not be loaded</h1>
             <p className="mt-2 text-sm leading-relaxed text-muted">{error}</p>
@@ -145,7 +146,7 @@ export function PublicCampaignPage() {
         <PublicHeader />
         <main className="flex flex-1 items-center justify-center px-5 py-16">
           <div className="w-full max-w-md text-center">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-elevated text-muted">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-xl bg-elevated text-muted">
               <Music2 className="h-7 w-7" aria-hidden />
             </div>
             <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-primary">404 · Campaign not found</p>
@@ -174,10 +175,10 @@ export function PublicCampaignPage() {
         <PublicHeader />
         <main className="flex flex-1 items-center justify-center px-5 py-16">
           <div className="w-full max-w-lg text-center">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-500 dark:text-amber-300">
-              <Sparkles className="h-7 w-7" aria-hidden />
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-xl bg-elevated text-muted">
+              <Music2 className="h-7 w-7" aria-hidden />
             </div>
-            <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-primary">Campaign preview</p>
+            <p className="mt-5 text-sm font-medium text-muted">Campaign preview</p>
             <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-foreground">This campaign isn't live yet</h1>
             <p className="mt-3 text-sm leading-relaxed text-muted">
               The organizer is still preparing <span className="font-medium text-foreground">“{campaign.title}”</span>. Check back soon, or ask them to share the link once the campaign is active.
@@ -202,7 +203,7 @@ export function PublicCampaignPage() {
     ) : state === 'paused' ? (
       <Badge tone="amber"><PauseCircle className="h-3 w-3" /> Paused</Badge>
     ) : (
-      <Badge tone="blue"><Sparkles className="h-3 w-3" /> Completed</Badge>
+      <Badge tone="neutral"><CheckCircle2 className="h-3 w-3" /> Completed</Badge>
     );
 
   return (
@@ -211,16 +212,8 @@ export function PublicCampaignPage() {
 
       <main className="flex-1">
         {/* Hero */}
-        <section className="relative overflow-hidden border-b border-border">
-          <div className="pointer-events-none absolute inset-0" aria-hidden>
-            {art ? (
-              <img src={art} alt="" className="h-full w-full scale-110 object-cover opacity-25 blur-2xl" referrerPolicy="no-referrer" />
-            ) : (
-              <div className="h-full w-full bg-gradient-to-br from-primary/25 via-background to-background" />
-            )}
-            <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/70 to-background" />
-          </div>
-          <div className="container relative py-12 sm:py-16 lg:py-20">
+        <section className="border-b border-border">
+          <div className="container py-12 sm:py-16 lg:py-20">
             <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
@@ -270,9 +263,8 @@ export function PublicCampaignPage() {
 
               {/* Playlist card */}
               <div className="relative mx-auto w-full max-w-md">
-                <div className="absolute -inset-4 rounded-[2rem] bg-primary/10 blur-2xl" aria-hidden />
-                <div className="surface relative overflow-hidden rounded-3xl p-5 shadow-lift sm:p-6">
-                  <div className="relative overflow-hidden rounded-2xl">
+                <div className="surface relative overflow-hidden p-5 sm:p-6">
+                  <div className="relative overflow-hidden rounded-lg">
                     {art ? (
                       <img src={art} alt={`${campaign.playlistName || campaign.title} artwork`} className="aspect-square w-full object-cover" referrerPolicy="no-referrer" />
                     ) : (
@@ -294,10 +286,10 @@ export function PublicCampaignPage() {
                   <div className="mt-4 flex items-center justify-between gap-3 border-t border-border pt-4 text-xs text-muted">
                     <span className="inline-flex items-center gap-1.5">
                       <Eye className="h-3.5 w-3.5" />
-                      {counting ? 'Counting visit…' : `${formatNumber(visitCount ?? campaign.visitCount)} landing-page ${(visitCount ?? campaign.visitCount) === 1 ? 'view' : 'views'}`}
+                      {counting ? 'Loading views…' : `${formatNumber(visitCount ?? campaign.visitCount)} ${(visitCount ?? campaign.visitCount) === 1 ? 'page view' : 'page views'}`}
                     </span>
                     <span className="inline-flex items-center gap-1.5 text-[11px]">
-                      <ShieldCheck className="h-3.5 w-3.5 text-primary" /> Counted by MixSongs
+                      <ShieldCheck className="h-3.5 w-3.5 text-muted" /> MixSongs
                     </span>
                   </div>
                 </div>
@@ -309,9 +301,9 @@ export function PublicCampaignPage() {
         {/* Status notice when not currently live */}
         {state !== 'live' ? (
           <section className="container -mt-2 pt-8">
-            <div className="flex flex-col items-start gap-3 rounded-2xl border border-border bg-card p-5 sm:flex-row sm:items-center">
+            <div className="flex flex-col items-start gap-3 rounded-xl border border-border bg-card p-5 sm:flex-row sm:items-center">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-elevated text-primary">
-                {state === 'upcoming' ? <CalendarDays className="h-5 w-5" /> : state === 'paused' ? <PauseCircle className="h-5 w-5" /> : <Sparkles className="h-5 w-5" />}
+                {state === 'upcoming' ? <CalendarDays className="h-5 w-5" /> : state === 'paused' ? <PauseCircle className="h-5 w-5" /> : <CheckCircle2 className="h-5 w-5" />}
               </div>
               <div className="flex-1">
                 <p className="font-display text-base font-semibold text-foreground">
@@ -334,28 +326,29 @@ export function PublicCampaignPage() {
           </section>
         ) : null}
 
-        {/* How it works / honesty note */}
         <section className="container py-12 sm:py-16">
           <div className="grid gap-4 md:grid-cols-3">
             <div className="surface p-5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary"><Music2 className="h-4 w-4" /></div>
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-elevated text-muted"><Music2 className="h-4 w-4" /></div>
               <h3 className="mt-3 font-display text-base font-semibold text-foreground">Listen on Spotify</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                Press play on the playlist above. You'll be taken straight to Spotify to listen, follow or share it from your own account.
+                Open the playlist in Spotify to listen, follow or share it from your own account.
               </p>
             </div>
             <div className="surface p-5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary"><ShieldCheck className="h-4 w-4" /></div>
-              <h3 className="mt-3 font-display text-base font-semibold text-foreground">Honest numbers</h3>
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-elevated text-muted"><Eye className="h-4 w-4" /></div>
+              <h3 className="mt-3 font-display text-base font-semibold text-foreground">About views</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                Views shown here count opens of this MixSongs landing page while the campaign is active. They are not Spotify streams, listeners or follows — MixSongs never estimates those.
+                The view count shows how many times this landing page has been opened while the campaign is active. It is not a
+                Spotify stream, listener or follower count.
               </p>
             </div>
             <div className="surface p-5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary"><Megaphone className="h-4 w-4" /></div>
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-elevated text-muted"><Megaphone className="h-4 w-4" /></div>
               <h3 className="mt-3 font-display text-base font-semibold text-foreground">Made with MixSongs</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                This page was published by a MixSongs user to promote their playlist. MixSongs is an independent tool and is not affiliated with or endorsed by Spotify.
+                This page was published by a MixSongs user to promote their playlist. MixSongs is an independent service and is
+                not affiliated with or endorsed by Spotify.
               </p>
             </div>
           </div>
@@ -390,9 +383,18 @@ function PublicHeader() {
 function PublicFooter() {
   return (
     <footer className="border-t border-border py-8">
-      <div className="container flex flex-col items-center justify-between gap-3 text-center text-xs text-muted sm:flex-row sm:text-left">
-        <p>MixSongs · Playlist campaigns for artists, DJs, labels and managers.</p>
-        <p>Not affiliated with or endorsed by Spotify. Spotify is a trademark of Spotify AB.</p>
+      <div className="container flex flex-col gap-3 text-xs leading-relaxed text-muted sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <p className="font-medium text-foreground">MixSongs</p>
+          <p className="mt-1">© {new Date().getFullYear()} {COMPANY_NAME}. {COMPANY_ADDRESS}.</p>
+        </div>
+        <div className="flex flex-col gap-2 sm:items-end">
+          <nav className="flex flex-wrap gap-x-4 gap-y-2" aria-label="Legal">
+            <Link to="/privacy" className="hover:text-foreground">Privacy Policy</Link>
+            <Link to="/terms" className="hover:text-foreground">Terms &amp; Conditions</Link>
+          </nav>
+          <p>Not affiliated with or endorsed by Spotify. Spotify is a trademark of Spotify AB.</p>
+        </div>
       </div>
     </footer>
   );

@@ -340,7 +340,7 @@ export function PlaylistsPage() {
             </p>
             <p className="flex items-start gap-2 rounded-lg bg-amber-500/10 p-2.5 text-xs text-amber-700 dark:text-amber-200">
               <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
-              <span>Spotify's Web API has no endpoint to delete a playlist. The playlist itself still exists on Spotify and can be opened from a direct link — only its place in your library is removed.</span>
+              <span>The playlist will stay on Spotify and can still be opened from a direct link. Only its place in your library is removed.</span>
             </p>
             <p>Your MixSongs workspace entry is kept unless you remove it separately.</p>
           </div>

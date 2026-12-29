@@ -6,10 +6,10 @@ import {
   History,
   LayoutDashboard,
   ListMusic,
+  ListPlus,
   Megaphone,
   Music2,
   Settings,
-  Sparkles,
   User,
   Users,
   X,
@@ -37,7 +37,7 @@ const NAV_GROUPS = [
   {
     label: 'Create & Move',
     items: [
-      { to: '/smart-playlist', label: 'Smart Builder', icon: Sparkles },
+      { to: '/smart-playlist', label: 'Smart Builder', icon: ListPlus },
       { to: '/import-export', label: 'Import / Export', icon: ArrowDownUp },
     ],
   },
@@ -49,7 +49,7 @@ const NAV_GROUPS = [
     ],
   },
   {
-    label: 'Workspace',
+    label: 'Account',
     items: [
       { to: '/activity', label: 'Activity', icon: History },
       { to: '/settings', label: 'Settings', icon: Settings },
@@ -89,7 +89,7 @@ export function Sidebar() {
       <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-4" aria-label="Main navigation">
         {NAV_GROUPS.map((group) => (
           <div key={group.label}>
-            <p className="mb-1.5 px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted/70">{group.label}</p>
+            <p className="mb-1.5 px-3 text-[11px] font-semibold text-muted">{group.label}</p>
             <ul className="space-y-0.5">
               {group.items.map((item) => (
                 <li key={item.to}>
@@ -97,17 +97,16 @@ export function Sidebar() {
                     to={item.to}
                     className={({ isActive }) =>
                       cn(
-                        'group relative flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors',
+                        'group relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
                         isActive
-                          ? 'bg-primary/10 text-foreground'
+                          ? 'bg-elevated text-foreground'
                           : 'text-muted hover:bg-elevated/60 hover:text-foreground',
                       )
                     }
                   >
                     {({ isActive }) => (
                       <>
-                        {isActive ? <span className="absolute left-0 top-1/2 h-5 w-0.5 -translate-y-1/2 rounded-full bg-primary" /> : null}
-                        <item.icon className={cn('h-[18px] w-[18px] shrink-0', isActive ? 'text-primary' : 'text-muted group-hover:text-foreground')} aria-hidden />
+                        <item.icon className={cn('h-[18px] w-[18px] shrink-0', isActive ? 'text-foreground' : 'text-muted group-hover:text-foreground')} aria-hidden />
                         {item.label}
                       </>
                     )}
